@@ -21,33 +21,50 @@ From this checkout, create an isolated sandbox with the latest available XP 8 an
 the Essentials apps. No runtime version flag is needed:
 
 ```sh
-enonic sandbox create tutorial_customselector -t essentials --skip-start -f
-enonic project sandbox tutorial_customselector -f
-enonic project build -f
-enonic project deploy tutorial_customselector --skip-start -f
-enonic sandbox start tutorial_customselector -d -f
+enonic sandbox create tutorial_customselector -t essentials --skip-start
+```
+
+Link this checkout to the sandbox:
+
+```sh
+enonic project sandbox tutorial_customselector
+```
+
+Start development mode:
+
+```sh
+enonic dev
 ```
 
 If the sandbox already exists, start with `enonic project sandbox`. The build uses
-the sandbox JDK and downloads its own Node.js. The Gradle build runs TypeScript
-checks and 11 behavior tests. Its XP dependency baseline is recorded separately
-in `gradle.properties`.
+the sandbox JDK and downloads its own Node.js. Development mode starts the linked
+sandbox, builds and deploys the application, and watches for source changes.
+Leave it running to automatically build and deploy your edits. Restart development
+mode after changing Gradle dependencies. Its XP dependency baseline is recorded
+separately in `gradle.properties`.
+
+For a full verification build, including TypeScript checks and 11 behavior tests,
+run this from a second terminal in the application folder:
+
+```sh
+enonic project build
+```
 
 Open [Content Studio](http://localhost:8080/admin/com.enonic.app.contentstudio/main).
 Assign **Custom selector tutorial** to a content project or site, then create a
 **Person** and select a country. The saved country name is the selector's ID.
 
-Stop the sandbox with `enonic sandbox stop -f`; resume it with the start command
-above. Only one CLI-managed sandbox can run at a time.
+Press `Ctrl+C` to stop the watcher, then stop the sandbox with `enonic sandbox stop`.
+Resume from this checkout with `enonic dev`. Only one CLI-managed sandbox can run
+at a time.
 
 ## Application verification
 
-Verified on December 7, 2026 with Enonic CLI 4.1.4, XP 8.1.4, Content Studio 6.1.2,
-and Guillotine 9.0.2. The documentation's shared version attributes and Tested
-versions table record this stack.
+The [Tested versions table](docs/index.adoc#tested-versions) lists the release lines
+used to verify the tutorial. Documentation uses minor version lines such as
+`8.1.x`, without testing dates or patch versions.
 
-The build used Gradle 9.9.3, XP Gradle plugin 4.2.0, Java 25.0.5.1, Node.js 24.23.0,
-TypeScript 7.0.2, and SWC 1.16.22. Runtime libraries are pinned in
+Build dependencies are specified in the Gradle configuration and
 `gradle/libs.versions.toml`; npm dependencies are locked in `package-lock.json`.
 
 The browser walkthrough used a fresh Essentials sandbox and the current

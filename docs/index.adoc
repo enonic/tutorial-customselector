@@ -4,8 +4,8 @@ include::.variables.adoc[]
 
 Build a country selector for Content Studio that gets its options from an external API. Then extend the GraphQL API to return cities for the selected country.
 
-.A Person with Norway selected in Content Studio
-image::country-selector-xp8.png["Person form with first name John, last name Doe, and Norway selected as the country",width=800]
+.Country is a CustomSelector field. Searching for `nor` shows matching countries, including Norway.
+image::country-selector-dropdown-xp8.png["Country custom selector with nor entered and an open dropdown showing matching countries, including Norway",width=800]
 
 == What you'll build
 
@@ -23,11 +23,11 @@ You'll need a code editor, a terminal, Node.js LTS with npm, and internet access
 [#tested-versions]
 == Tested versions
 
-The application and browser walkthrough were verified against these versions on {verification-date}. Setup commands use the latest available versions; they do not pin your sandbox to this XP release.
+The application and browser walkthrough were verified with releases in the following version lines. Setup commands use the latest available versions.
 
 [cols="1,1",options="header"]
 |===
-|Component |Verified version
+|Component |Version line
 |Enonic CLI |{cli-version}
 |Enonic XP |{xp-version}
 |Content Studio |{cs-version}

@@ -20,6 +20,8 @@ The response contains a `hits` array, `count` for the returned page, and `total`
 
 The HTTP Client library calls the external API. The Cache library keeps successful results in memory so each keystroke doesn't trigger a remote request.
 
+. *Pause development mode* - Press `Ctrl+C` in the terminal running `enonic dev`. You'll restart it after changing the Gradle dependencies so it loads the updated build configuration. Leave the sandbox running.
+
 . *Enable the runtime libraries* - In your application folder, open `build.gradle`. Inside its existing `dependencies` block, uncomment or add these entries:
 +
 [source,groovy]
@@ -56,7 +58,14 @@ include::../src/main/resources/types/cache.d.ts[]
 +
 Keep the starter's `"/*": ["./*"]` mapping so imports such as `/lib/countries` resolve to your own source files. Add commas between JSON entries as needed.
 
-. *Verify the dependencies* - Run `enonic project build -f`. The build should download the libraries and complete successfully.
+. *Resume development mode* - From the application folder, run:
++
+[source,shell]
+----
+enonic dev
+----
++
+The build should download the libraries and complete successfully. Leave this terminal running while you add the API code.
 
 == Task: Fetch and cache countries
 
@@ -84,15 +93,7 @@ When `ids` is supplied, the controller resolves the selected items before consid
 +
 Otherwise, it filters by `query` and slices the matching list using `start` and `count`. Country names remain the IDs, so the Norway value you already saved continues to work. If the API request fails, the controller logs the error and returns HTTP 502.
 
-. *Build and deploy* - Run:
-+
-[source,shell,subs="attributes+"]
-----
-enonic project build -f
-enonic project deploy {sandbox-name} --skip-start -f
-----
-+
-Confirm that the build succeeds and the application is started in Enonic.
+. *Verify deployment* - Save both files and wait for `enonic dev` to finish building and deploying the changes. Confirm that the application is started in Enonic.
 
 == Task: Verify the live selector
 

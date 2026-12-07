@@ -59,7 +59,7 @@ If `get` returns `null`, check the project identifier, draft branch, and content
 
 A Guillotine extension defines additional types, adds fields to generated types, and supplies resolvers that calculate field values when queried.
 
-. *Install the extension types* - From your application folder, run:
+. *Install the extension types* - Keep `enonic dev` running. In a second terminal opened in your application folder, run:
 +
 [source,shell]
 ----
@@ -79,13 +79,7 @@ The `types` entry defines a CountryDetails object with a country name and a list
 +
 The creation callback adds `countryDetails` to the generated Person data type. The resolver reads `env.source.country` and calls the shared `fetchCityList` function. If there is no country, it returns `null`.
 
-. *Build and deploy* - Run:
-+
-[source,shell,subs="attributes+"]
-----
-enonic project build -f
-enonic project deploy {sandbox-name} --skip-start -f
-----
+. *Wait for deployment* - Save the extension and wait for `enonic dev` to report a successful build and deployment. Redeploying the application also updates Guillotine's server-side schema.
 
 . *Verify the schema* - Refresh Query Playground after deployment so it reloads the schema. Check that `countryDetails` is available under the Person's `data` field in autocomplete or schema documentation.
 +

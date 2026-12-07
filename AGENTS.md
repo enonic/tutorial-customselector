@@ -11,9 +11,19 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Implement the selector as a `contentstudio.customselector` admin extension. Share
   CountriesNow API access with the Guillotine extension through `/lib/countries`.
 - Use TypeScript for application code and YAML for XP 8 descriptors.
-- Record versions actually verified in `docs/.variables.adoc` and show them in the
-  Introduction's Tested versions table. Distinguish application verification from
-  completing the reader's walkthrough.
+- Put each independently runnable shell command in its own code block, including
+  version checks, directory changes, builds, and deployments. Readers copy and run
+  individual code blocks from the developer portal.
+- Use `enonic dev` throughout the reader's workflow to automatically build and
+  deploy saved source changes, including Guillotine extensions. Restart it after
+  Gradle dependency changes; refresh Query Playground to load schema changes.
+  Keep tutorial commands suited to interactive use, without automation-only `-f`
+  flags or redundant manual build/deploy steps.
+- Record verified release lines in `docs/.variables.adoc` and show them in the
+  Introduction's Tested versions table. Use minor version lines such as `8.1.x`;
+  use major-only lines only when compatibility across the major is established.
+  Omit testing dates and exact patch versions from documentation and the README.
+  Distinguish application verification from completing the reader's walkthrough.
 - Include a representative image near the top of the Introduction showing the
   tutorial's working result. Use a current Content Studio screenshot for the selector.
 - The agreed tutorial sequence is Introduction, 1 - Enonic setup, 2 - Custom selector,

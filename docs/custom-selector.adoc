@@ -2,7 +2,7 @@
 include::.variables.adoc[]
 :imagesdir: images
 
-Build a selector with a static list of countries and save a Person using it. You'll need the running sandbox and deployed application from <<setup#,Enonic setup>>.
+Build a selector with a static list of countries and save a Person using it. Keep `enonic dev` running in your application folder, as described in <<setup#,Enonic setup>>.
 
 In XP 8, a CustomSelector can get its options from an admin extension implementing `contentstudio.customselector`. The extension returns item IDs and labels; the content stores the selected ID.
 
@@ -39,14 +39,7 @@ The `hits` array contains the available options. Each `id` is the value saved in
 +
 This first version always returns all five countries. You'll handle selected IDs, search, and pagination in the next chapter.
 
-. *Verify compilation* - From your application folder, run:
-+
-[source,shell]
-----
-enonic project build -f
-----
-+
-The build should succeed with the extension included.
+. *Verify compilation* - Save both files and wait for `enonic dev` to report a successful build. It automatically deploys the extension to your sandbox.
 
 == Task: Add the Person content type
 
@@ -61,15 +54,7 @@ include::../src/main/resources/cms/content-types/person/person.yaml[]
 +
 The `extension: countries` setting refers to the admin extension in this application. The field requires exactly one country. The display name expression combines the person's first and last names.
 
-. *Deploy the content type* - Run:
-+
-[source,shell,subs="attributes+"]
-----
-enonic project build -f
-enonic project deploy {sandbox-name} --skip-start -f
-----
-
-. *Verify deployment* - In Enonic's Applications tool, confirm that *{app-title}* is started after deployment.
+. *Verify deployment* - Save the schema and wait for the automatic build and deployment to finish. In Enonic's Applications tool, confirm that *{app-title}* is started.
 
 == Task: Create a content project
 

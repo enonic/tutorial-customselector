@@ -11,30 +11,48 @@ The Enonic CLI manages sandboxes and builds and deploys applications.
 
 . *Install the CLI* - Follow the {cli-docs}/stable/install[installation instructions] for your operating system.
 
-. *Verify the installation* - Run:
+. *Verify the CLI* - Run:
 +
 [source,shell]
 ----
 enonic -v
+----
+
+. *Check Node.js* - Run:
++
+[source,shell]
+----
 node --version
+----
+
+. *Check npm* - Run:
++
+[source,shell]
+----
 npm --version
 ----
 +
-Each command should print a version. Use the current CLI and Node.js LTS. The <<index#tested-versions,tested versions>> record the environment used to verify the completed application.
+Each command should print a version. Use the current CLI and Node.js LTS. The <<index#tested-versions,tested versions>> list the release lines used to verify the tutorial.
 
 == Task: Start a sandbox
 
 The Essentials template includes Content Studio for editing content and Guillotine for querying it.
 
-. *Create your workspace* - Create or open a shared source workspace, such as `enonic-tutorials`. Run the following commands from that directory:
+. *Create the sandbox* - Create or open a shared source workspace, such as `enonic-tutorials`. Run this command from that directory:
 +
 [source,shell,subs="attributes+"]
 ----
-enonic sandbox create {sandbox-name} -t essentials --skip-start -f
-enonic sandbox start {sandbox-name} -d -f
+enonic sandbox create {sandbox-name} -t essentials --skip-start
 ----
 +
-The CLI selects the latest XP release. The sandbox is managed separately from your source workspace. The second command starts it in the background.
+The CLI selects the latest XP release. The sandbox is managed separately from your source workspace.
+
+. *Start the sandbox* - Run this command to start it in the background:
++
+[source,shell,subs="attributes+"]
+----
+enonic sandbox start {sandbox-name} -d
+----
 +
 NOTE: Stop another sandbox using port 8080 before starting this one. Unique sandbox names do not prevent port conflicts.
 
@@ -50,11 +68,17 @@ The TypeScript starter supplies the build configuration. You'll add the tutorial
 +
 [source,shell,subs="attributes+"]
 ----
-enonic project create {app-name} -r starter-ts -s {sandbox-name} -d {app-dir} --skip-start -f
+enonic project create {app-name} -r starter-ts -s {sandbox-name} -d {app-dir}
+----
+
+. *Enter the application folder* - Run:
++
+[source,shell,subs="attributes+"]
+----
 cd {app-dir}
 ----
 +
-Open this source folder in your editor. Run subsequent build and npm commands from this folder.
+Open this source folder in your editor. Run subsequent CLI and npm commands from this folder.
 
 . *Set the application details* - Replace `{app-root}/enonic.yaml` with:
 +
@@ -74,37 +98,36 @@ include::../src/main/resources/cms/cms.yaml[]
 +
 This descriptor makes the application available for assignment to a content project.
 
-. *Build and deploy* - Run:
+. *Start development mode* - Run:
 +
-[source,shell,subs="attributes+"]
+[source,shell]
 ----
-enonic project build -f
-enonic project deploy {sandbox-name} --skip-start -f
+enonic dev
 ----
 +
-The build compiles TypeScript and packages the application. Deploy copies the application into your running sandbox.
+This builds and deploys the application, then watches for source changes and automatically builds and deploys them. Leave this terminal running throughout the tutorial. Use a second terminal in the application folder when you need to run other commands.
 
 . *Verify deployment* - Refresh Applications in Enonic. Confirm that *{app-title}* is started and has the application ID `{app-name}`.
 +
-You'll use the same build and deploy commands after changing code in later chapters.
+After saving source files in later chapters, wait for the development terminal to report a successful build before checking the result in Enonic.
 
 == Stopping and resuming
 
-When taking a break or switching tutorials, stop the sandbox:
+When taking a break or switching tutorials, press `Ctrl+C` in the development terminal to stop the watcher. Then stop the sandbox:
 
 [source,shell,subs="attributes+"]
 ----
-enonic sandbox stop -f
+enonic sandbox stop
 ----
 
-Resume it with:
+Resume from the application folder with:
 
 [source,shell,subs="attributes+"]
 ----
-enonic sandbox start {sandbox-name} -d -f
+enonic dev
 ----
 
-Your application and content remain in the sandbox. This walkthrough uses explicit builds and deployments, so there is no source watcher to restart.
+This starts the linked sandbox and resumes watching your source files. Your application and content remain in the sandbox.
 
 == Summary
 
