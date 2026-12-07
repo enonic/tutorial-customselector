@@ -442,6 +442,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
+<li><a href="#how_guillotine_exposes_content">How Guillotine exposes content</a></li>
 <li><a href="#task_query_the_stored_country">Task: Query the stored country</a></li>
 <li><a href="#task_extend_the_schema">Task: Extend the schema</a></li>
 <li><a href="#task_query_country_details">Task: Query country details</a></li>
@@ -455,8 +456,16 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p>Add a computed GraphQL field that returns cities for the Person&#8217;s selected country. You&#8217;ll use the shared API module and saved Person from <a href="external-data.ahtml">the external data chapter</a>.</p>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how_guillotine_exposes_content"><a class="link" href="#how_guillotine_exposes_content">How Guillotine exposes content</a></h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>Guillotine generates a GraphQL schema from your content types. It already exposes the stored <code>country</code> value. Your extension will add <code>countryDetails</code> without adding a field to the content form or storing cities in the content repository.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="external-data.ahtml#caching">caching optimization</a> is optional. This chapter works with either version of the shared module.</p>
 </div>
 </div>
 </div>
@@ -643,7 +652,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 <li>
 <p><strong>Verify the result</strong> - Confirm that <code>country</code> is still <code>"Norway"</code> and <code>countryDetails</code> contains <code>country: "Norway"</code> and a <code>cities</code> array with city names. The exact list depends on CountriesNow&#8217;s current data.</p>
 <div class="paragraph">
-<p>The cities are computed at query time and cached by the application for one hour. They are not stored on John Doe. If CountriesNow fails on an uncached request, GraphQL reports an error for the computed field; check the response&#8217;s <code>errors</code> array.</p>
+<p>The cities are fetched at query time and are not stored on John Doe. If you completed the optional caching task, the shared module reuses each country&#8217;s city list for one hour. Otherwise, each lookup calls CountriesNow. If that request fails, GraphQL reports an error for the computed field; check the response&#8217;s <code>errors</code> array.</p>
 </div>
 </li>
 </ol>
@@ -654,7 +663,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 <h2 id="summary"><a class="link" href="#summary">Summary</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>You did it! You&#8217;ve built a searchable country selector backed by an external API and extended GraphQL to return cities for the selected country. Your Person content stores the selection, while shared API code and caches supply the external details. 🎉</p>
+<p>You did it! You&#8217;ve built a searchable country selector backed by an external API and extended GraphQL to return cities for the selected country. Your Person content stores the selection, while shared API code supplies the external details. 🎉</p>
 </div>
 <div class="paragraph">
 <p>For further reading, explore the <a href="https://developer.enonic.com/docs/guillotine/stable/extending">Guillotine extension reference</a>. As an optional challenge, use stable country codes as selector IDs and resolve the display names separately. This would let you handle country name changes without changing the stored identifier.</p>
@@ -664,7 +673,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 12:23:46 UTC
+Last updated 2026-12-07 14:12:30 UTC
 </div>
 </div>
 </body>

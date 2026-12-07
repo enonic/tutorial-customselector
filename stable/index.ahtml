@@ -465,11 +465,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sect1">
 <h2 id="what_youll_build"><a class="link" href="#what_youll_build">What you&#8217;ll build</a></h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>Your application will define a Person content type with first name, last name, and a required country. A CustomSelector input will let editors search countries from the <a href="https://countriesnow.space/">CountriesNow API</a>. The selected country name will be saved with the content.</p>
-</div>
-<div class="paragraph">
-<p>You&#8217;ll start with a small static list, then add external data, caching, search, and pagination. In the final chapter, you&#8217;ll add a computed <code>countryDetails</code> field to Guillotine, Enonic&#8217;s GraphQL API. A query will return the person&#8217;s stored country together with a list of cities fetched on demand.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A Person content type with first name, last name, and a required country saved with the content.</p>
+</li>
+<li>
+<p>A CustomSelector input that starts with a small static country list, then loads countries from the <a href="https://countriesnow.space/">CountriesNow API</a>.</p>
+</li>
+<li>
+<p>Search and pagination so editors can find and select a country, with an optional caching optimization to reduce external requests.</p>
+</li>
+<li>
+<p>A computed <code>countryDetails</code> field in Guillotine, Enonic&#8217;s GraphQL API, that returns the selected country and a list of cities fetched on demand.</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -523,7 +533,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <td class="tableblock halign-left valign-top"><p class="tableblock">4.0.x</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cache library</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cache library (optional)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.0.x</p></td>
 </tr>
 </tbody>
@@ -539,7 +549,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 12:23:46 UTC
+Last updated 2026-12-07 14:12:30 UTC
 </div>
 </div>
 </body>

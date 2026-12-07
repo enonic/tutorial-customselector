@@ -442,6 +442,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
+<li><a href="#how_the_selector_gets_options">How the selector gets options</a></li>
 <li><a href="#task_register_the_country_extension">Task: Register the country extension</a></li>
 <li><a href="#task_add_the_person_content_type">Task: Add the Person content type</a></li>
 <li><a href="#task_create_a_content_project">Task: Create a content project</a></li>
@@ -456,8 +457,16 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p>Build a selector with a static list of countries and save a Person using it. Keep <code>enonic dev</code> running in your application folder, as described in <a href="setup.ahtml">Enonic setup</a>.</p>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how_the_selector_gets_options"><a class="link" href="#how_the_selector_gets_options">How the selector gets options</a></h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>In XP 8, a CustomSelector can get its options from an admin extension implementing <code>contentstudio.customselector</code>. The extension returns item IDs and labels; the content stores the selected ID.</p>
+</div>
+<div class="paragraph">
+<p>See the Enonic Development Kit&#8217;s <a href="https://developer.enonic.com/docs/code/stable/web/extensions/customselector">Custom Selector extension reference</a> for the descriptor, request parameters, and response format.</p>
 </div>
 </div>
 </div>
@@ -482,7 +491,7 @@ interfaces:
 </div>
 </li>
 <li>
-<p><strong>Create the controller</strong> - In the same directory, create <code>countries.ts</code>:</p>
+<p><strong>Implement the extension</strong> - In the same directory, create the TypeScript module <code>countries.ts</code>:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-typescript" data-lang="typescript">import type {Response} from '@enonic-types/core';
@@ -581,13 +590,25 @@ form:
 </div>
 </li>
 <li>
-<p><strong>Set access</strong> - Select <strong>Private</strong> on the Read Permissions step. Continue past Roles without assigning additional users; the sandbox&#8217;s guest login gives you administrator access.</p>
+<p><strong>Set access mode</strong> - Select <strong>Public</strong>. This allows anyone to read published content. Draft content still requires project access; the later GraphQL queries run against the draft branch in Query Playground using your administrator session. See Content Studio&#8217;s <a href="https://developer.enonic.com/docs/content-studio/stable/projects#access-mode">access mode documentation</a> for details.</p>
+</li>
+<li>
+<p><strong>Keep the default roles</strong> - Continue past Roles without assigning additional users; the sandbox&#8217;s guest login gives you administrator access.</p>
 </li>
 <li>
 <p><strong>Assign the application</strong> - On the Applications step, search for <strong>Custom selector tutorial</strong>, select it, and click <strong>Apply</strong> to confirm the selection. Check that the application appears below the selector before selecting <strong>Next</strong>.</p>
 </li>
 <li>
-<p><strong>Verify and create</strong> - Check that the Summary shows <code>customselector</code> as the identifier, Private as the access mode, and <strong>Custom selector tutorial</strong> under Applications. Select <strong>Create Project</strong> and confirm that Content Studio opens the new project.</p>
+<p><strong>Verify and create</strong> - Check that the Summary shows <code>customselector</code> as the identifier, Public as the access mode, and <strong>Custom selector tutorial</strong> under Applications.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/project-summary-xp8.png" alt="Project summary showing the customselector identifier" width="880" height="and the Custom selector tutorial application">
+</div>
+<div class="title">Figure 1. Expected project settings, shown in the edit wizard</div>
+</div>
+<div class="paragraph">
+<p>Select <strong>Create Project</strong> and confirm that Content Studio opens the new project. The screenshot shows <strong>Update Project</strong> because it was captured while editing an existing project.</p>
+</div>
 </li>
 </ol>
 </div>
@@ -607,7 +628,7 @@ form:
 <li>
 <p><strong>Fill out the form</strong> - Enter <strong>John</strong> as the first name and <strong>Doe</strong> as the last name. Open the Country selector and choose <strong>Norway</strong>.</p>
 <div class="paragraph">
-<p>The selector should offer the five countries from your controller. The display name becomes <strong>John Doe</strong>.</p>
+<p>The selector should offer the five countries from your implementation. The display name becomes <strong>John Doe</strong>.</p>
 </div>
 </li>
 <li>
@@ -632,14 +653,14 @@ form:
 <p>You&#8217;ve registered an admin extension, connected it to a CustomSelector field, and saved a Person with a country value.</p>
 </div>
 <div class="paragraph">
-<p>Next, <a href="external-data.ahtml">replace the static list with searchable, cached data from an external API</a>.</p>
+<p>Next, <a href="external-data.ahtml">replace the static list with searchable data from an external API</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 12:23:46 UTC
+Last updated 2026-12-07 14:12:30 UTC
 </div>
 </div>
 </body>

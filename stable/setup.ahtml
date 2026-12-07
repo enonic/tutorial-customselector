@@ -445,7 +445,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#task_install_the_cli">Task: Install the CLI</a></li>
 <li><a href="#task_start_a_sandbox">Task: Start a sandbox</a></li>
 <li><a href="#task_create_and_deploy_the_application">Task: Create and deploy the application</a></li>
-<li><a href="#stopping_and_resuming">Stopping and resuming</a></li>
 <li><a href="#summary">Summary</a></li>
 </ul>
 </div>
@@ -454,10 +453,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Create an isolated XP sandbox and deploy a TypeScript application. This gives you the environment you&#8217;ll use throughout the tutorial.</p>
-</div>
-<div class="paragraph">
-<p>Before starting, check the <a href="index.ahtml#prerequisites">prerequisites</a>. Run the commands in a terminal; the source folder and sandbox names keep this tutorial separate from your other projects.</p>
+<p>Create an isolated XP sandbox and deploy a TypeScript application. This gives you the environment you&#8217;ll use throughout the tutorial. Before starting, check the <a href="index.ahtml#prerequisites">prerequisites</a>.</p>
 </div>
 </div>
 </div>
@@ -515,38 +511,18 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p><strong>Create the sandbox</strong> - Create or open a shared source workspace, such as <code>enonic-tutorials</code>. Run this command from that directory:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox create tutorial_customselector -t essentials --skip-start</code></pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox create tutorial_customselector -t essentials</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The CLI selects the latest XP release. The sandbox is managed separately from your source workspace.</p>
+<p>The CLI selects the latest XP release. Accept starting the sandbox when prompted. The sandbox is managed separately from your source workspace.</p>
 </div>
 </li>
 <li>
-<p><strong>Start the sandbox</strong> - Run this command to start it in the background:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox start tutorial_customselector -d</code></pre>
-</div>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-Stop another sandbox using port 8080 before starting this one. Unique sandbox names do not prevent port conflicts.
-</td>
-</tr>
-</table>
-</div>
+<p><strong>Open Enonic</strong> - Visit <a href="http://localhost:8080">your sandbox welcome page</a>.</p>
 </li>
 <li>
-<p><strong>Open Enonic</strong> - Visit <a href="http://localhost:8080">your local Enonic instance</a> and use the local sandbox&#8217;s guest login.</p>
-</li>
-<li>
-<p><strong>Verify the applications</strong> - Open Applications and confirm that Content Studio and Guillotine are installed and started. This tutorial uses XP 8, Content Studio 6, and Guillotine 9.</p>
+<p><strong>Verify the applications</strong> - On the sandbox welcome page, confirm that Content Studio and Guillotine are listed.</p>
 </li>
 </ol>
 </div>
@@ -556,7 +532,7 @@ Stop another sandbox using port 8080 before starting this one. Unique sandbox na
 <h2 id="task_create_and_deploy_the_application"><a class="link" href="#task_create_and_deploy_the_application">Task: Create and deploy the application</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The TypeScript starter supplies the build configuration. You&#8217;ll add the tutorial&#8217;s descriptors and controllers to its resource directory.</p>
+<p>The TypeScript starter supplies the build configuration. You&#8217;ll add the tutorial&#8217;s descriptors and TypeScript modules to its resource directory.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -616,38 +592,26 @@ form: []</code></pre>
 <div class="paragraph">
 <p>This builds and deploys the application, then watches for source changes and automatically builds and deploys them. Leave this terminal running throughout the tutorial. Use a second terminal in the application folder when you need to run other commands.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Press <code>Ctrl+C</code> to stop the watcher. Run <code>enonic dev</code> again from the application folder to resume.
+</td>
+</tr>
+</table>
+</div>
 </li>
 <li>
-<p><strong>Verify deployment</strong> - Refresh Applications in Enonic. Confirm that <strong>Custom selector tutorial</strong> is started and has the application ID <code>com.example.tutorial.customselector</code>.</p>
+<p><strong>Verify deployment</strong> - Open Enonic Admin from the sandbox welcome page and use the local sandbox&#8217;s guest login. In Applications, confirm that <strong>Custom selector tutorial</strong> is installed and running, with the application ID <code>com.example.tutorial.customselector</code>.</p>
 <div class="paragraph">
 <p>After saving source files in later chapters, wait for the development terminal to report a successful build before checking the result in Enonic.</p>
 </div>
 </li>
 </ol>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="stopping_and_resuming"><a class="link" href="#stopping_and_resuming">Stopping and resuming</a></h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>When taking a break or switching tutorials, press <code>Ctrl+C</code> in the development terminal to stop the watcher. Then stop the sandbox:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox stop</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Resume from the application folder with:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic dev</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This starts the linked sandbox and resumes watching your source files. Your application and content remain in the sandbox.</p>
 </div>
 </div>
 </div>
@@ -665,7 +629,7 @@ form: []</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 12:23:46 UTC
+Last updated 2026-12-07 14:12:30 UTC
 </div>
 </div>
 </body>
