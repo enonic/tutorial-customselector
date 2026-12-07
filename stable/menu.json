@@ -1,0 +1,9 @@
+{
+  "menuItems": [
+    { "title": "Introduction", "document": "index" },
+    { "title": "1 - Enonic setup", "document": "setup" },
+    { "title": "2 - Custom selector", "document": "custom-selector" },
+    { "title": "3 - External data", "document": "external-data" },
+    { "title": "4 - GraphQL extension", "document": "graphql-extension" }
+  ]
+}

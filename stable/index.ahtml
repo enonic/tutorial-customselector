@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.21">
-<title>Build a Custom Selector</title>
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="application-name" content="com.example.tutorial.customselector">
+<title>Custom selector tutorial</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -116,7 +117,6 @@ h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title str
 :not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
 pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
 pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
-pre>code{display:block}
 pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
 em em{font-style:normal}
 strong strong{font-weight:400}
@@ -219,6 +219,7 @@ table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
 .literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
 .literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
 .listingblock>.content{position:relative}
+.listingblock pre>code{display:block}
 .listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
 .listingblock:hover code[data-lang]::before{display:block}
 .listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
@@ -437,806 +438,108 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="article toc2 toc-right">
 <div id="header">
-<h1>Build a Custom Selector</h1>
+<h1>Custom selector tutorial</h1>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#what_is_a_custom_selector">What is a Custom Selector</a></li>
-<li><a href="#implementation">Implementation</a>
-<ul class="sectlevel2">
-<li><a href="#create_a_service">Create a service</a></li>
-<li><a href="#create_a_content_type">Create a content type</a></li>
-<li><a href="#request_response_format">Request / Response format</a></li>
-<li><a href="#integration_with_countriesnow_api">Integration with CountriesNow API</a></li>
-</ul>
-</li>
-<li><a href="#integration_with_graphql_api_optional">Integration with GraphQL API (optional)</a>
-<ul class="sectlevel2">
-<li><a href="#graphql_schema">GraphQL schema</a></li>
-<li><a href="#schema_extension">Schema extension</a></li>
-</ul>
-</li>
-<li><a href="#tldr">TLDR;</a></li>
+<li><a href="#what_youll_build">What you&#8217;ll build</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#tested-versions">Tested versions</a></li>
 </ul>
 </div>
 </div>
 <div id="content">
 <div id="preamble">
 <div class="sectionbody">
-<div class="sidebarblock">
-<div class="content">
 <div class="paragraph">
-<p>This guide will lead you through the required steps to build an input of type <strong>Custom Selector</strong>.</p>
+<p>Build a country selector for Content Studio that gets its options from an external API. Then extend the GraphQL API to return cities for the selected country.</p>
 </div>
+<div class="imageblock">
+<div class="content">
+<img src="images/country-selector-xp8.png" alt="Person form with first name John, last name Doe, and Norway selected as the country" width="800">
 </div>
+<div class="title">Figure 1. A Person with Norway selected in Content Studio</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="what_is_a_custom_selector"><a class="link" href="#what_is_a_custom_selector">What is a Custom Selector</a></h2>
+<h2 id="what_youll_build"><a class="link" href="#what_youll_build">What you&#8217;ll build</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Custom Selector is a specific type of selector that gets its dataset from a service.</p>
+<p>Your application will define a Person content type with first name, last name, and a required country. A CustomSelector input will let editors search countries from the <a href="https://countriesnow.space/">CountriesNow API</a>. The selected country name will be saved with the content.</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="images/custom-selector-books.png" alt="Custom selector" width="100%"></span></p>
-</div>
-<div class="paragraph">
-<p>The image above is an example of a Custom Selector that uses an external API to populate the items to be selected.</p>
-</div>
-<div class="paragraph">
-<p>The flow of execution is really simple and described by the following diagram:</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="images/custom-selector-flow.png" alt="Custom selector" width="100%"></span></p>
-</div>
-<div class="paragraph">
-<p>To read more about specifics of the CustomSelector input type, visit its <a href="https://developer.enonic.com/docs/xp/stable/cms/schemas/input-types/customselector">documentation</a>.</p>
+<p>You&#8217;ll start with a small static list, then add external data, caching, search, and pagination. In the final chapter, you&#8217;ll add a computed <code>countryDetails</code> field to Guillotine, Enonic&#8217;s GraphQL API. A query will return the person&#8217;s stored country together with a list of cities fetched on demand.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="implementation"><a class="link" href="#implementation">Implementation</a></h2>
+<h2 id="prerequisites"><a class="link" href="#prerequisites">Prerequisites</a></h2>
 <div class="sectionbody">
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-This tutorial assumes that you have a basic understanding of Enonic XP concepts, such as applications, content types, and services. It also assumes that you have an existing XP project to add a Custom Selector to. If you are new to Enonic XP, we recommend that you first read the <a href="https://developer.enonic.com/docs/intro/stable">Introduction to Enonic</a>. If you don&#8217;t have an existing application, we recommend you check out the <a href="#_tldr">TLDR section</a> in the end of this tutorial.
-</td>
-</tr>
-</table>
+<div class="paragraph">
+<p>You should know basic TypeScript and Enonic concepts such as applications, content types, and content projects. If these are new to you, complete the <a href="https://developer.enonic.com/learn/intro">Introduction to Enonic</a> first.</p>
 </div>
 <div class="paragraph">
-<p>Our goal in this tutorial will be to implement a Custom Selector that lists all countries in the world, and then use it in a new content type.</p>
-</div>
-<div class="paragraph">
-<p>In order to do that we will:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Create a service that returns the list of all countries in the world.</p>
-</li>
-<li>
-<p>Create a Custom Selector input type which uses this service</p>
-</li>
-<li>
-<p>Create a new content type which contains this Custom Selector</p>
-</li>
-<li>
-<p>Our service will fetch data from an external API. We will use <a href="https://market.enonic.com/vendors/enonic/http-client-lib">lib http client</a> to consume that API and <a href="https://market.enonic.com/vendors/enonic/http-client-lib">lib cache</a> to avoid unnecessary calls to the API</p>
-</li>
-</ul>
-</div>
-<div class="sect2">
-<h3 id="create_a_service"><a class="link" href="#create_a_service">Create a service</a></h3>
-<div class="paragraph">
-<p>Let&#8217;s start our work by creating a service.</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>In order to do that create a folder <code>countries</code> inside <code>src/main/resources/services</code> and then create a <code>countries.js</code> inside the <code>countries</code> folder.</p>
-</li>
-<li>
-<p>Place the following code in <code>countries.js</code></p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-Javascript" data-lang="Javascript">exports.get = function (request) {
-    return {
-        status: 200,
-        body: JSON.stringify({
-            hits: [
-                {
-                    id: 'norway',
-                    displayName: 'Norway',
-                    description: 'this is Norway'
-                },
-                {
-                    id: 'usa',
-                    displayName: 'United states of america',
-                    description: 'this is USA'
-                },
-                {
-                    id: 'france',
-                    displayName: 'France',
-                    description: 'this is France'
-                },
-                {
-                    id: 'portugal',
-                    displayName: 'Portugal',
-                    description: 'this is Portugal'
-                },
-                {
-                    id: 'iceland',
-                    displayName: 'Iceland',
-                    description: 'this is Iceland'
-                }
-            ],
-            count: 5,
-            total: 5
-        }),
-        contentType: 'application/json'
-    };
- }</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This service basically returns a hardcoded data structure with some country items. We&#8217;ll of course improve this service later, but for now this is enough to get our understanding of how the service will provide data to our Custom Selector.</p>
-</div>
-</li>
-</ol>
-</div>
-</div>
-<div class="sect2">
-<h3 id="create_a_content_type"><a class="link" href="#create_a_content_type">Create a content type</a></h3>
-<div class="paragraph">
-<p>Now that we have our simple countries service, let&#8217;s use it in a specific content type.</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Create a folder named <code>person</code> inside the <code>site/content-types</code> folder of your project.</p>
-</li>
-<li>
-<p>In that folder create a configuration schema named <code>person.xml</code> for the new content type.</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-XML" data-lang="XML">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;content-type&gt;
-  &lt;display-name&gt;Person&lt;/display-name&gt;
-  &lt;display-name-expression&gt;${firstName} ${lastName}&lt;/display-name-expression&gt;
-  &lt;description&gt;A minimal Person content type&lt;/description&gt;
-  &lt;super-type&gt;base:structured&lt;/super-type&gt;
-  &lt;form&gt;
-    &lt;input type="TextLine" name="firstName"&gt;
-        &lt;label&gt;First name&lt;/label&gt;
-        &lt;occurrences minimum="1" maximum="1"/&gt;
-    &lt;/input&gt;
-    &lt;input type="TextLine" name="lastName"&gt;
-        &lt;label&gt;Last name&lt;/label&gt;
-        &lt;occurrences minimum="1" maximum="1"/&gt;
-    &lt;/input&gt;
-    &lt;input type="CustomSelector" name="country"&gt;
-      &lt;label&gt;Country&lt;/label&gt;
-      &lt;occurrences minimum="1" maximum="1"/&gt;
-      &lt;config&gt;
-        &lt;service&gt;countries&lt;/service&gt;
-      &lt;/config&gt;
-    &lt;/input&gt;
-  &lt;/form&gt;
-&lt;/content-type&gt;</code></pre>
-</div>
-</div>
-</li>
-</ol>
-</div>
-<div class="paragraph">
-<p>Now let&#8217;s test it out&#8230;&#8203;</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Create a site in Content Studio</p>
-</li>
-<li>
-<p>Assign the application that contains the 'Person' content type to the site and Save</p>
-</li>
-<li>
-<p>Inside the site create a new content of type 'Person'</p>
-</li>
-<li>
-<p>Inside the content edit form you should see a selector with the items that you defined in the previously created <code>countries</code> service:</p>
-<div class="paragraph">
-<p><span class="image"><img src="images/custom-selector-hardcoded-service.png" alt="Custom selector exaple 1" width="100%"></span></p>
-</div>
-</li>
-</ol>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-You can also refer to a service file in another application (for example, <code>com.myapplication.app:myservice</code>) instead of adding one to your application.
-</td>
-</tr>
-</table>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-XML" data-lang="XML"> &lt;config&gt;
-    &lt;service&gt;com.myapplication.app:my-custom-selector-service&lt;/service&gt;
- &lt;/config&gt;</code></pre>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="request_response_format"><a class="link" href="#request_response_format">Request / Response format</a></h3>
-<div class="paragraph">
-<p>Before we start properly coding our service, let&#8217;s understand how our Custom Selector and our service interact with each other.</p>
-</div>
-<div class="paragraph">
-<p>Custom Selector will request data from the service from a HTTP GET request with some query params:</p>
-</div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">ids</dt>
-<dd>
-<p>Array of item ids already selected in the Custom Selector. The service is expected to return the items with the specified ids.</p>
-</dd>
-<dt class="hdlist1">start</dt>
-<dd>
-<p>Index of the first item expected. Used for pagination of the results.</p>
-</dd>
-<dt class="hdlist1">count</dt>
-<dd>
-<p>Maximum number of items expected. Used for pagination of the results.</p>
-</dd>
-<dt class="hdlist1">query</dt>
-<dd>
-<p>String with the search text typed by the user in the CustomSelector input field.</p>
-</dd>
-</dl>
-</div>
-<div class="admonitionblock caution">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-caution" title="Caution"></i>
-</td>
-<td class="content">
-It is the developer&#8217;s responsibility to properly use those params to ensure performant and complex logic in order to retrieve the items from the service. For instance, pagination can be achieved based on <code>start</code> and <code>count</code> parameters.
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>On the other hand, our service needs to return a specific JSON data structure in order to be able to communicate with our Custom Selector:</p>
-</div>
-<div class="listingblock">
-<div class="title">Sample JSON response:</div>
-<div class="content">
-<pre class="highlight"><code class="language-JSON" data-lang="JSON">{
-  "hits": [ <i class="conum" data-value="1"></i><b>(1)</b>
-    {
-      "id": 1, <i class="conum" data-value="2"></i><b>(2)</b>
-      "displayName": "Option number 1", <i class="conum" data-value="3"></i><b>(3)</b>
-      "description": "External SVG file is used as icon", <i class="conum" data-value="4"></i><b>(4)</b>
-      "iconUrl": "\/admin\/portal\/edit\/draft\/_\/asset\/com.enonic.app.features:1524061998\/images\/number_1.svg" <i class="conum" data-value="5"></i><b>(5)</b>
-    },
-    {
-      "id": 2,
-      "displayName": "Option number 2",
-      "description": "Inline SVG markup is used as icon",
-      "icon": { <i class="conum" data-value="6"></i><b>(6)</b>
-        "data": "&lt;svg version=\"1.1\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"&gt;&lt;path fill=\"#000\" d=\"M16 3c-7.18 0-13 5.82-13 13s5.82 13 13 13 13-5.82 13-13-5.82-13-13-13zM16 27c-6.075 0-11-4.925-11-11s4.925-11 11-11 11 4.925 11 11-4.925 11-11 11zM17.564 17.777c0.607-0.556 1.027-0.982 1.26-1.278 0.351-0.447 0.607-0.875 0.77-1.282 0.161-0.408 0.242-0.838 0.242-1.289 0-0.793-0.283-1.457-0.848-1.99s-1.342-0.8-2.331-0.8c-0.902 0-1.654 0.23-2.256 0.69s-0.96 1.218-1.073 2.275l1.914 0.191c0.036-0.56 0.173-0.96 0.41-1.201s0.555-0.361 0.956-0.361c0.405 0 0.723 0.115 0.952 0.345 0.23 0.23 0.346 0.56 0.346 0.988 0 0.387-0.133 0.779-0.396 1.176-0.195 0.287-0.727 0.834-1.592 1.64-1.076 0.998-1.796 1.799-2.16 2.403s-0.584 1.242-0.656 1.917h6.734v-1.781h-3.819c0.101-0.173 0.231-0.351 0.394-0.534 0.16-0.183 0.545-0.552 1.153-1.109z\"&gt;&lt;\/path&gt;&lt;\/svg&gt;",
-        "type": "image\/svg+xml"
-      }
-    }
-  ],
-  "count": 2, <i class="conum" data-value="7"></i><b>(7)</b>
-  "total": 2 <i class="conum" data-value="8"></i><b>(8)</b>
-}</code></pre>
-</div>
-</div>
-<div class="colist arabic">
-<table>
-<tr>
-<td><i class="conum" data-value="1"></i><b>1</b></td>
-<td>Array of item objects</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="2"></i><b>2</b></td>
-<td>Unique Id of the option</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="3"></i><b>3</b></td>
-<td>Option title</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="4"></i><b>4</b></td>
-<td>Detailed description</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="5"></i><b>5</b></td>
-<td>Path to the thumbnail image file</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="6"></i><b>6</b></td>
-<td>Inline image content (for example, SVG)</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="7"></i><b>7</b></td>
-<td>Number of items in response</td>
-</tr>
-<tr>
-<td><i class="conum" data-value="8"></i><b>8</b></td>
-<td>Total number of items</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p><code>hits</code> is an object containing array of items that will be listed in the selector&#8217;s dropdown. In this last example we&#8217;re using the optional <code>icon</code> and <code>iconUrl</code> to provide icons for the items in the response.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="integration_with_countriesnow_api"><a class="link" href="#integration_with_countriesnow_api">Integration with CountriesNow API</a></h3>
-<div class="paragraph">
-<p>Our goal now is to improve our current <code>countries</code> service. We&#8217;ll do that by:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Consuming an <a href="https://countriesnow.space/api/v0.1/countries/iso">API endpoint</a> that will retrieve the list of all countries in the world</p>
-</li>
-<li>
-<p>Use cache to avoid unnecessary requests to this API</p>
-</li>
-<li>
-<p>Filter items based on <code>query</code> parameter in the GET request that comes from our custom selector.</p>
-</li>
-<li>
-<p>Format data to ensure proper data structure seen in the previous section</p>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Start by installing the necessary dependencies:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-Gradle" data-lang="Gradle">    include 'com.enonic.lib:lib-http-client:3.2.2'
-    include 'com.enonic.lib:lib-cache:2.2.0'</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p>Then replace <code>countries.js</code> service controller with the updated version of it:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-Javascript" data-lang="Javascript">const httpClient = require('/lib/http-client');
-const cacheLib = require('/lib/cache');
-
-const CACHE = cacheLib.newCache({ size: 1, expire: 3600 });
-const CACHE_KEY = 'COUNTRIES_API_RESPONSE';
-const API_BASE_URL = 'https://countriesnow.space/api/v0.1/countries';
-const API_COUNTRIES_URL = `${API_BASE_URL}/iso`;
-const API_CITIES_URL = `${API_BASE_URL}/cities/q`;
-
-exports.get = function (request) {
-    const query = request.params.query;
-    let status = 200, data, error;
-
-    try {
-        data = processApiResponse(fetchCountryList(), query);
-    } catch(err) {
-        status = 500;
-        error = err.toString();
-    }
-
-    const body = JSON.stringify(status === 200 ? data : { error });
-
-    return {
-        status,
-        body,
-        contentType: 'application/json'
-    };
-}
-
-const fetchCountryList = () =&gt; {
-    const cacheData = CACHE.getIfPresent(CACHE_KEY);
-    if (cacheData) {
-        return cacheData;
-    }
-
-    const response = httpClient.request({
-        url: API_COUNTRIES_URL,
-        method: 'GET',
-        contentType: 'application/json'
-    });
-
-    if (response.body.error) {
-        throw new Error('Error calling countriesnow API.');
-    }
-
-    const responseBody = JSON.parse(response.body);
-
-    CACHE.put(CACHE_KEY, responseBody);
-
-    return responseBody;
-}
-
-exports.fetchCityList = (countryName) =&gt; {
-    const CITY_CACHE_KEY = `${CACHE_KEY}_${countryName.toUpperCase()}`;
-    const cacheData = CACHE.getIfPresent(CITY_CACHE_KEY);
-    if (cacheData) {
-        return cacheData;
-    }
-
-    const response = httpClient.request({
-        url: API_CITIES_URL,
-        method: 'GET',
-        contentType: 'application/json',
-        queryParams: { country: countryName }
-    });
-
-    if (response.body.error){
-        throw new Error('Error calling countriesnow API.');
-    }
-
-    const responseBody = JSON.parse(response.body);
-
-    CACHE.put(CITY_CACHE_KEY, responseBody.data);
-
-    return responseBody.data;
-
-}
-
-const processApiResponse = (responseBody, query = '') =&gt; {
-    let countries = [];
-    responseBody.data.forEach((d) =&gt; countries = countries.concat(d.name));
-
-    const hits = countries
-        .filter(country =&gt; query ? country.toLowerCase().indexOf(query.toLowerCase()) &gt; -1 : true)
-        .map(country =&gt; ({ id: country, displayName: country, description: ' ' }));
-
-    return { hits, count: hits.length, total: hits.length };
-}</code></pre>
-</div>
-</div>
-</li>
-</ol>
-</div>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Here are some notes on this new service controller code:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>fetchCountryList</code> will consume the API to fetch the list of all countries and store the returned JSON on cache.</p>
-</li>
-<li>
-<p><code>fetchCityList</code> will do the same for fetching the list of all cities of a specific country. This will be used later on in the tutorial.</p>
-</li>
-<li>
-<p><code>processApiResponse</code> is a function that processes response from <code>fetchCountryList</code> and returns a specific data structure expected by Custom Selector when it consumes our service.</p>
-</li>
-</ul>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-It is important to make sure that our service always returns data in this specific format, otherwise our Custom Selector will not work.
-</td>
-</tr>
-</table>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>In this example we&#8217;ve opted to only use the <code>query</code> parameter that comes from the GET request triggered by our Custom Selector</p>
-</li>
-<li>
-<p>If we have a response from the API already stored in the cache, we’ll retrieve it, process it based on the provided query param and return the JSON as a response, skipping the API call.</p>
-</li>
-<li>
-<p>If we don’t have it stored on the cache, we’ll get it from the API, and then store it in the cache.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Here&#8217;s a diagram that summarizes the flow between our custom selector, service, API and cache:</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="images/custom-selector-and-service-flow.png" alt="Custom selector and service flow" width="100%"></span></p>
-</div>
-<div class="paragraph">
-<p>And this is the final result:</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="images/result.gif" alt="Custom selector example 2" width="100%"></span></p>
-</div>
+<p>You&#8217;ll need a code editor, a terminal, Node.js LTS with npm, and internet access to download dependencies and call CountriesNow. Chapter 1 covers installing the Enonic CLI and creating an isolated local environment.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="integration_with_graphql_api_optional"><a class="link" href="#integration_with_graphql_api_optional">Integration with GraphQL API (optional)</a></h2>
-<div class="sectionbody">
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-This is an optional part of the tutorial, and demonstrates how you may extend the GraphQL API to include additional info from the CountriesNow API.
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>The Headless API provides access to all the content within your project. It is based on the <a href="https://graphql.org/">GraphQL</a> query language, which is a powerful and flexible way to interact with your data.</p>
-</div>
-<div class="admonitionblock tip">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-tip" title="Tip"></i>
-</td>
-<td class="content">
-Want to know more about GraphQL in general? Visit the <a href="https://graphql.org" target="_blank" rel="noopener">official GraphQL documentation</a>.
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>In Enonic XP the Headless API is provided by the Guillotine application. If you have followed our TLDR guide, you should already have Guillotine installed in your XP instance. If not, install it from the <a href="https://market.enonic.com/vendors/enonic/guillotine">Enonic Market</a>.</p>
-</div>
-<div class="paragraph">
-<p>Click the GraphQL icon in the Content Studio&#8217;s left hand menu to open <code>Query Playground</code>. Here you may test and play with the GraphQL API directly.</p>
-</div>
-<div class="sect2">
-<h3 id="graphql_schema"><a class="link" href="#graphql_schema">GraphQL schema</a></h3>
-<div class="paragraph">
-<p>Once installed, Guillotine provides a default schema that includes all the content types and their fields. This schema is automatically generated based on the content types you have in your project.</p>
-</div>
-<div class="paragraph">
-<p>Let&#8217;s say you have created a site called <code>my-site</code> and a person (content of <code>Person</code> content type) in that site called "John Doe".</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="images/person-form.png" alt="Person form" width="50%"></span></p>
-</div>
-<div class="paragraph">
-<p>You can query it from the Query Playground using the following GraphQL query:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre>{
-  guillotine {
-    get(key: "/my-site/john-doe") {
-      ... on com_example_myproject_Person {
-        data {
-          firstName
-          lastName
-          country
-        }
-      }
-    }
-  }
-}</pre>
-</div>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="images/person-query.png" alt="Person query" width="50%"></span></p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="schema_extension"><a class="link" href="#schema_extension">Schema extension</a></h3>
-<div class="paragraph">
-<p>But what if we want to add fields to the response which are not a part of the content type? For example, we want to add a <code>countryDetails</code> field to the <code>Person</code> content type, which will include the country&#8217;s name and a list of its cities.</p>
-</div>
-<div class="paragraph">
-<p>Extending a Guillotine schema can easily be done by adding a file called <code>guillotine.js</code> to the <code>src/main/resources/guillotine</code> folder of your project. This file should contain a special <code>exports.extensions</code> function which implements new types, new fields and resolvers of the field values.</p>
-</div>
-<div class="admonitionblock tip">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-tip" title="Tip"></i>
-</td>
-<td class="content">
-Need help extending your Guillotine schema? Find more details in the <a href="https://developer.enonic.com/docs/guillotine/stable/extending">official documentation</a>.
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>Here&#8217;s an example of how to extend the <code>Person</code> content type with a <code>countryDetails</code> field containing the country&#8217;s name and a list of its cities:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-Javascript" data-lang="Javascript">const service = require('/services/countries/countries');
-
-const appTypePrefix = app.name.replace(/\./g, '_') + '_';
-const PERSON_DATA_TYPE = `${appTypePrefix}Person_Data`;
-const COUNTRY_DETAILS_TYPE = 'CountryDetails';
-const COUNTRY_DETAILS_FIELD = 'countryDetails';
-
-exports.extensions = (graphQL) =&gt; {
-    return {
-        types: {
-            [COUNTRY_DETAILS_TYPE]: {
-                description: COUNTRY_DETAILS_TYPE,
-                fields: {
-                    country: {
-                        type: graphQL.GraphQLString,
-                    },
-                    cities: {
-                        type: graphQL.list(graphQL.GraphQLString),
-                    }
-                }
-            }
-        },
-        creationCallbacks: {
-            [PERSON_DATA_TYPE]: (params) =&gt; {
-                params.addFields({
-                    [COUNTRY_DETAILS_FIELD]: {
-                        type: graphQL.reference(COUNTRY_DETAILS_TYPE),
-                    },
-                });
-            }
-        },
-        resolvers: {
-            [PERSON_DATA_TYPE]: {
-                [COUNTRY_DETAILS_FIELD]: (env) =&gt; {
-                    const countryName = env.source.country || '';
-
-                    if (!countryName) {
-                        return null;
-                    }
-                    return {
-                        country: countryName,
-                        cities: service.fetchCityList(countryName)
-                    };
-                }
-            }
-        },
-    }
-};</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Assuming we still have our "John Doe" person with a country selected, let&#8217;s add the new fields to our GraphQL query in the Query Playground:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre>{
-  guillotine {
-    get(key: "/my-site/john-doe") {
-      ... on com_example_myproject_Person {
-        data {
-          firstName
-          lastName
-          country
-          countryDetails {
-            country
-            cities
-          }
-        }
-      }
-    }
-  }
-}</pre>
-</div>
-</div>
-<div class="paragraph">
-<p>and here&#8217;s our response:</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="images/person-query-extended.png" alt="Person data including countryDetails extension" width="50%"></span></p>
-</div>
-<div class="admonitionblock tip">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-tip" title="Tip"></i>
-</td>
-<td class="content">
-Need help? Ask questions on our <a href="https://discuss.enonic.com/">forum</a> visit our <a href="https://slack.enonic.com">community Slack</a>.
-</td>
-</tr>
-</table>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="tldr"><a class="link" href="#tldr">TLDR;</a></h2>
+<h2 id="tested-versions"><a class="link" href="#tested-versions">Tested versions</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>If you want to skip the implementation details and just see the final result, you can download the source code of the project using <a href="https://developer.enonic.com/docs/enonic-cli">Enonic CLI</a>.</p>
+<p>The application and browser walkthrough were verified against these versions on December 7, 2026. Setup commands use the latest available versions; they do not pin your sandbox to this XP release.</p>
 </div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Create a new project using Enonic CLI based on the <code>guide-custom-selector</code> starter:</p>
-</li>
-</ol>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-sh" data-lang="sh">enonic create com.example.myproject -r guide-custom-selector</code></pre>
-</div>
-</div>
-<div class="admonitionblock tip">
-<table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
 <tr>
-<td class="icon">
-<i class="fa icon-tip" title="Tip"></i>
-</td>
-<td class="content">
-If you already have a sandbox, you can instantly link the new project to it by providing <code>-s</code> parameter:
-</td>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">Verified version</th>
 </tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enonic CLI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enonic XP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8.1.4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content Studio</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.1.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Guillotine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.0.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP Client library</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.0.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cache library</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.0.1</p></td>
+</tr>
+</tbody>
 </table>
+<div class="paragraph">
+<p>The <a href="https://github.com/enonic/tutorial-customselector">completed application source</a> is available for comparison as you work through the chapters.</p>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-sh" data-lang="sh">enonic create com.example.myproject -r guide-custom-selector -s &lt;sandbox-name&gt;</code></pre>
-</div>
-</div>
-<div class="olist arabic">
-<ol class="arabic" start="2">
-<li>
-<p>If you don&#8217;t have a sandbox yet, answer "<strong>Yes</strong>" when asked if you want to create a sandbox for the project, and select <code>Essentials</code> when asked about the sandbox template. This will install <strong>Content Studio</strong> and <strong>Guillotine</strong> applications, needed for this tutorial.</p>
-</li>
-<li>
-<p>Give the new sandbox any name and agree to using the latest version of Enonic XP.</p>
-</li>
-<li>
-<p>Go inside the project folder and deploy it to your Enonic XP instance:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-sh" data-lang="sh">cd myproject
-enonic project deploy</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p>Open <a href="http://localhost:8080" class="bare">http://localhost:8080</a> in your browser (or just click the link).</p>
-</li>
-<li>
-<p>Log in as Guest and open Content Studio</p>
-</li>
-<li>
-<p>Create a new site, assign the application called "Guide to custom selector" to the site and Save.</p>
-</li>
-<li>
-<p>Create one or several content items of type "Person" inside the site. You should see a Custom Selector with the list of countries inside the dropdown.</p>
-</li>
-<li>
-<p>Use the Query Playground (GraphQL icon in the menu on the left) to query the person&#8217;s country details, including the country&#8217;s name and a list of its cities.</p>
-</li>
-</ol>
+<div class="paragraph">
+<p>Start by <a href="setup.ahtml">setting up Enonic and deploying your application</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2024-03-04 13:53:21 UTC
+Last updated 2026-12-07 11:21:52 UTC
 </div>
 </div>
 </body>
