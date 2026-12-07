@@ -1,0 +1,5 @@
+kind: AdminExtension
+title: Countries
+description: Select countries from the CountriesNow API.
+interfaces:
+  - contentstudio.customselector

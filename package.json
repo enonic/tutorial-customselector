@@ -1,0 +1,20 @@
+{
+  "name": "tutorial-customselector",
+  "version": "1.0.0-SNAPSHOT",
+  "private": true,
+  "description": "Custom selector tutorial for Enonic XP 8",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "npm run check && node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@enonic-types/core": "^8.1.4",
+    "@enonic-types/global": "^8.1.4",
+    "@enonic-types/guillotine": "^9.0.2",
+    "@enonic-types/lib-http-client": "^4.0.1",
+    "@swc/core": "^1.16.22",
+    "typescript": "^7.0.2"
+  }
+}

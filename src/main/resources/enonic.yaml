@@ -1,0 +1,5 @@
+kind: Application
+title: Custom selector tutorial
+description: Select countries from an external API and extend their GraphQL representation.
+vendorName: Enonic
+vendorUrl: https://enonic.com

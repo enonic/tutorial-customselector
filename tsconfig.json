@@ -1,0 +1,17 @@
+{
+  "include": ["src/main/resources/**/*.ts"],
+  "compilerOptions": {
+    "target": "ES2015",
+    "lib": ["ES5"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["@enonic-types/global"],
+    "paths": {
+      "/lib/http-client": ["./node_modules/@enonic-types/lib-http-client"],
+      "/lib/cache": ["./src/main/resources/types/cache.d.ts"],
+      "/lib/*": ["./src/main/resources/lib/*"]
+    }
+  }
+}

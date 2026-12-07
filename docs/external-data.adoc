@@ -1,0 +1,117 @@
+= Loading countries from an external API
+include::.variables.adoc[]
+
+Replace your static country list with data from CountriesNow, then add caching, search, and pagination. Keep the Person you created in <<custom-selector#,the custom selector chapter>> so you can check that its saved selection still works.
+
+The editor sends a GET request to your admin extension when it needs options. Your controller must distinguish loading saved selections from searching and browsing the available items.
+
+[cols="1,3",options="header"]
+|===
+|Parameter |How this tutorial handles it
+|`ids` |Returns the selected country names, independently of search and pagination. The parameter can contain one or multiple IDs.
+|`query` |Filters country names with a case-insensitive substring match.
+|`start` |The zero-based offset into matching results. Defaults to 0 in this controller.
+|`count` |The maximum number of results. Defaults to 20 and is capped at 100 in this controller.
+|===
+
+The response contains a `hits` array, `count` for the returned page, and `total` for all matching items. Returning the correct `total` lets Content Studio request more pages.
+
+== Task: Add HTTP and cache dependencies
+
+The HTTP Client library calls the external API. The Cache library keeps successful results in memory so each keystroke doesn't trigger a remote request.
+
+. *Enable the runtime libraries* - In your application folder, open `build.gradle`. Inside its existing `dependencies` block, uncomment or add these entries:
++
+[source,groovy]
+----
+include libs.http.client
+include libs.cache
+----
++
+The current TypeScript starter defines these aliases and their versions in `gradle/libs.versions.toml`. Keep the versions supplied by the starter.
+
+. *Install HTTP Client types* - From the application folder, run:
++
+[source,shell]
+----
+npm install --save-dev @enonic-types/lib-http-client
+----
++
+The npm package provides TypeScript declarations. The Gradle dependency supplies the runtime library.
+
+. *Declare the cache functions* - Create `{app-root}/types/cache.d.ts` with the declarations this tutorial needs:
++
+[source,typescript]
+----
+include::../src/main/resources/types/cache.d.ts[]
+----
+
+. *Map the library types* - Open the starter's `{app-root}/tsconfig.json`. Add these entries to the existing `compilerOptions.paths` object, keeping the other mappings:
++
+[source,json]
+----
+"/lib/http-client": ["../../../node_modules/@enonic-types/lib-http-client"],
+"/lib/cache": ["./types/cache.d.ts"]
+----
++
+Keep the starter's `"/*": ["./*"]` mapping so imports such as `/lib/countries` resolve to your own source files. Add commas between JSON entries as needed.
+
+. *Verify the dependencies* - Run `enonic project build -f`. The build should download the libraries and complete successfully.
+
+== Task: Fetch and cache countries
+
+CountriesNow exposes country names at `{countries-api}/iso`. You'll put API access in a shared module, which the selector and the GraphQL extension can both use.
+
+. *Create the shared module* - Create `{app-root}/lib/countries.ts`:
++
+[source,typescript]
+----
+include::../src/main/resources/lib/countries.ts[]
+----
++
+`fetchData` checks the HTTP status and response structure before returning data. The connection and read timeouts keep a failed request from waiting indefinitely.
++
+`fetchCountryList` validates country names and caches the list for one hour. `fetchCityList` maintains a separate cache keyed by country, with room for 250 entries. You'll use it in the next chapter. Failed requests throw an error and are not stored in the cache.
+
+. *Replace the extension controller* - Replace `{app-root}/admin/extensions/countries/countries.ts` with:
++
+[source,typescript]
+----
+include::../src/main/resources/admin/extensions/countries/countries.ts[]
+----
++
+When `ids` is supplied, the controller resolves the selected items before considering search or pagination. This keeps a saved selection visible even when its country is outside the first page of results.
++
+Otherwise, it filters by `query` and slices the matching list using `start` and `count`. Country names remain the IDs, so the Norway value you already saved continues to work. If the API request fails, the controller logs the error and returns HTTP 502.
+
+. *Build and deploy* - Run:
++
+[source,shell,subs="attributes+"]
+----
+enonic project build -f
+enonic project deploy {sandbox-name} --skip-start -f
+----
++
+Confirm that the build succeeds and the application is started in Enonic.
+
+== Task: Verify the live selector
+
+The selector should now load countries from the API while preserving your existing content.
+
+. *Check the saved selection* - Refresh Content Studio and open John Doe. Confirm that Norway is still displayed.
+
+. *Test search* - Clear the selected country and type `nor`. The available options should include Norway and contain the search text, regardless of letter case.
++
+Country is required, so the form will be incomplete until you select a value again.
+
+. *Test browsing* - Clear the search text, open the options, and scroll through them. More countries should load as you reach the end of a page, beyond the five static options from the previous chapter.
+
+. *Restore and save* - Select Norway, save the Person, and reopen it. Confirm that the selection persists.
++
+If countries don't load, check your network connection and the sandbox's `server.log` for `Country selector failed`. The first uncached request depends on CountriesNow being available. The country and city lists can change over time.
+
+== Summary
+
+Your selector now loads and caches external data, supports search and pagination, and resolves saved selections independently of the current results page.
+
+Next, <<graphql-extension#,extend GraphQL to return cities for the selected country>>.

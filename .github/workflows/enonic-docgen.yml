@@ -6,7 +6,12 @@ on:
       - "master"
     paths:
       - 'docs/**'
+      - 'src/main/resources/**'
+      - '.github/workflows/enonic-docgen.yml'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   docs:

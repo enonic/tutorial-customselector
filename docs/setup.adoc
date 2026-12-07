@@ -1,0 +1,113 @@
+= Setting up Enonic
+include::.variables.adoc[]
+
+Create an isolated XP sandbox and deploy a TypeScript application. This gives you the environment you'll use throughout the tutorial.
+
+Before starting, check the <<index#prerequisites,prerequisites>>. Run the commands in a terminal; the source folder and sandbox names keep this tutorial separate from your other projects.
+
+== Task: Install the CLI
+
+The Enonic CLI manages sandboxes and builds and deploys applications.
+
+. *Install the CLI* - Follow the {cli-docs}/stable/install[installation instructions] for your operating system.
+
+. *Verify the installation* - Run:
++
+[source,shell]
+----
+enonic -v
+node --version
+npm --version
+----
++
+Each command should print a version. Use the current CLI and Node.js LTS. The <<index#tested-versions,tested versions>> record the environment used to verify the completed application.
+
+== Task: Start a sandbox
+
+The Essentials template includes Content Studio for editing content and Guillotine for querying it.
+
+. *Create your workspace* - Create or open a shared source workspace, such as `enonic-tutorials`. Run the following commands from that directory:
++
+[source,shell,subs="attributes+"]
+----
+enonic sandbox create {sandbox-name} -t essentials --skip-start -f
+enonic sandbox start {sandbox-name} -d -f
+----
++
+The CLI selects the latest XP release. The sandbox is managed separately from your source workspace. The second command starts it in the background.
++
+NOTE: Stop another sandbox using port 8080 before starting this one. Unique sandbox names do not prevent port conflicts.
+
+. *Open Enonic* - Visit {xp-url}[your local Enonic instance] and use the local sandbox's guest login.
+
+. *Verify the applications* - Open Applications and confirm that Content Studio and Guillotine are installed and started. This tutorial uses XP 8, Content Studio 6, and Guillotine 9.
+
+== Task: Create and deploy the application
+
+The TypeScript starter supplies the build configuration. You'll add the tutorial's descriptors and controllers to its resource directory.
+
+. *Create the application* - From your shared workspace, run:
++
+[source,shell,subs="attributes+"]
+----
+enonic project create {app-name} -r starter-ts -s {sandbox-name} -d {app-dir} --skip-start -f
+cd {app-dir}
+----
++
+Open this source folder in your editor. Run subsequent build and npm commands from this folder.
+
+. *Set the application details* - Replace `{app-root}/enonic.yaml` with:
++
+[source,yaml]
+----
+include::../src/main/resources/enonic.yaml[]
+----
++
+The application ID is set by the project creation command. The title is what editors see in Enonic.
+
+. *Check the CMS descriptor* - Ensure that `{app-root}/cms/cms.yaml` contains:
++
+[source,yaml]
+----
+include::../src/main/resources/cms/cms.yaml[]
+----
++
+This descriptor makes the application available for assignment to a content project.
+
+. *Build and deploy* - Run:
++
+[source,shell,subs="attributes+"]
+----
+enonic project build -f
+enonic project deploy {sandbox-name} --skip-start -f
+----
++
+The build compiles TypeScript and packages the application. Deploy copies the application into your running sandbox.
+
+. *Verify deployment* - Refresh Applications in Enonic. Confirm that *{app-title}* is started and has the application ID `{app-name}`.
++
+You'll use the same build and deploy commands after changing code in later chapters.
+
+== Stopping and resuming
+
+When taking a break or switching tutorials, stop the sandbox:
+
+[source,shell,subs="attributes+"]
+----
+enonic sandbox stop -f
+----
+
+Resume it with:
+
+[source,shell,subs="attributes+"]
+----
+enonic sandbox start {sandbox-name} -d -f
+----
+
+Your application and content remain in the sandbox. This walkthrough uses explicit builds and deployments, so there is no source watcher to restart.
+
+== Summary
+
+You've created a sandbox with Content Studio and Guillotine and deployed your TypeScript application.
+
+Next, <<custom-selector#,create a country selector and use it in a Person content type>>.

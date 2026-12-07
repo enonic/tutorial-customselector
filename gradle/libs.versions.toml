@@ -1,0 +1,9 @@
+[versions]
+http-client = "4.0.1"
+cache = "3.0.1"
+thymeleaf = "3.0.1"
+
+[libraries]
+http-client = { module = "com.enonic.lib:lib-http-client", version.ref = "http-client" }
+cache = { module = "com.enonic.lib:lib-cache", version.ref = "cache" }
+thymeleaf = { module = "com.enonic.lib:lib-thymeleaf", version.ref = "thymeleaf" }

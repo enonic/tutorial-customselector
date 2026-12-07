@@ -1,0 +1,110 @@
+= Creating a custom selector
+include::.variables.adoc[]
+:imagesdir: images
+
+Build a selector with a static list of countries and save a Person using it. You'll need the running sandbox and deployed application from <<setup#,Enonic setup>>.
+
+In XP 8, a CustomSelector can get its options from an admin extension implementing `contentstudio.customselector`. The extension returns item IDs and labels; the content stores the selected ID.
+
+== Task: Register the country extension
+
+Start with five countries so you can verify the connection between the form and the extension before introducing an external API.
+
+. *Create the descriptor* - Create `{app-root}/admin/extensions/countries/countries.yaml`:
++
+[source,yaml]
+----
+include::../src/main/resources/admin/extensions/countries/countries.yaml[]
+----
+
+. *Create the controller* - In the same directory, create `countries.ts`:
++
+[source,typescript]
+----
+import type {Response} from '@enonic-types/core';
+
+export function GET(): Response {
+    const countries = ['France', 'Iceland', 'Norway', 'Portugal', 'United States'];
+    const hits = countries.map(country => ({id: country, displayName: country}));
+
+    return {
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({hits, count: hits.length, total: hits.length}),
+    };
+}
+----
++
+The `hits` array contains the available options. Each `id` is the value saved in the content, and `displayName` is the editor-facing label. `count` is the number of returned items; `total` is the number of matching items before pagination.
++
+This first version always returns all five countries. You'll handle selected IDs, search, and pagination in the next chapter.
+
+. *Verify compilation* - From your application folder, run:
++
+[source,shell]
+----
+enonic project build -f
+----
++
+The build should succeed with the extension included.
+
+== Task: Add the Person content type
+
+The Person schema connects the country field to your extension.
+
+. *Create the schema* - Create `{app-root}/cms/content-types/person/person.yaml`:
++
+[source,yaml]
+----
+include::../src/main/resources/cms/content-types/person/person.yaml[]
+----
++
+The `extension: countries` setting refers to the admin extension in this application. The field requires exactly one country. The display name expression combines the person's first and last names.
+
+. *Deploy the content type* - Run:
++
+[source,shell,subs="attributes+"]
+----
+enonic project build -f
+enonic project deploy {sandbox-name} --skip-start -f
+----
+
+. *Verify deployment* - In Enonic's Applications tool, confirm that *{app-title}* is started after deployment.
+
+== Task: Create a content project
+
+A content project defines where your content lives and which applications supply its content types. You'll create a project for this tutorial and put the Person at its root.
+
+. *Open the project wizard* - Open Content Studio. In a fresh sandbox, select *Start Wizard*. If projects already exist, open project settings and create a new project.
+
+. *Set the project name* - Leave language and content layering at their defaults and select *Next*. Enter *{project-title}* as the Display Name, then replace the generated Identifier with `{project-id}`.
++
+The GraphQL queries later use this identifier.
+
+. *Set access* - Select *Private* on the Read Permissions step. Continue past Roles without assigning additional users; the sandbox's guest login gives you administrator access.
+
+. *Assign the application* - On the Applications step, search for *{app-title}*, select it, and click *Apply* to confirm the selection. Check that the application appears below the selector before selecting *Next*.
+
+. *Verify and create* - Check that the Summary shows `{project-id}` as the identifier, Private as the access mode, and *{app-title}* under Applications. Select *Create Project* and confirm that Content Studio opens the new project.
+
+== Task: Save a Person
+
+Create a Person at the project root and verify that the static selector saves its value.
+
+. *Create the content* - Switch to the new project. At the project root, create a new item of type *Person*.
+
+. *Fill out the form* - Enter *John* as the first name and *Doe* as the last name. Open the Country selector and choose *Norway*.
++
+The selector should offer the five countries from your controller. The display name becomes *John Doe*.
+
+. *Save and reopen* - Save the content. Check that its name is `john-doe`, giving it the path `/john-doe`. Close and reopen it, and verify that Norway remains selected.
++
+image::country-selector-xp8.png[Saved Person form with John Doe and Norway selected,width=800]
++
+You don't need to publish the content. The final chapter queries the draft branch.
+
+== Summary
+
+You've registered an admin extension, connected it to a CustomSelector field, and saved a Person with a country value.
+
+Next, <<external-data#,replace the static list with searchable, cached data from an external API>>.

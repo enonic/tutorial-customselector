@@ -1,0 +1,22 @@
+:tutorial-slug: customselector
+:sandbox-name: tutorial_{tutorial-slug}
+:app-dir: tutorial-{tutorial-slug}-enonic
+:app-name: com.example.tutorial.{tutorial-slug}
+:app-name-query: com_example_tutorial_customselector
+:app-title: Custom selector tutorial
+:app-root: src/main/resources
+:project-id: customselector
+:project-title: Custom selector tutorial
+:xp-url: http://localhost:8080
+:guillotine-docs: https://developer.enonic.com/docs/guillotine
+:cli-docs: https://developer.enonic.com/docs/enonic-cli
+:intro-tutorial: https://developer.enonic.com/learn/intro
+:source-repo: https://github.com/enonic/tutorial-customselector
+:countries-api: https://countriesnow.space/api/v0.1/countries
+:cli-version: 4.1.4
+:xp-version: 8.1.4
+:cs-version: 6.1.2
+:guillotine-version: 9.0.2
+:http-client-version: 4.0.1
+:cache-version: 3.0.1
+:verification-date: December 7, 2026

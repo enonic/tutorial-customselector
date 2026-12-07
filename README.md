@@ -1,2 +1,111 @@
-# Custom selector
-A step by step guide for building your own custom selector in Enonic XP
+# Custom selector tutorial
+
+An Enonic XP 8 application with a country selector backed by CountriesNow and a
+Guillotine extension that resolves the selected country's cities.
+
+The tutorial starts with an [Introduction](docs/index.adoc), followed by four
+numbered chapters:
+
+1. [Enonic setup](docs/setup.adoc)
+2. [Custom selector](docs/custom-selector.adoc)
+3. [External data](docs/external-data.adoc)
+4. [GraphQL extension](docs/graphql-extension.adoc)
+
+The walkthrough starts from the current TypeScript starter; this repository holds
+the completed application. The application upgrade, chapter rewrite, browser
+walkthrough, and local publishing checks are complete.
+
+## Build and run
+
+From this checkout, create an isolated sandbox with the latest available XP 8 and
+the Essentials apps. No runtime version flag is needed:
+
+```sh
+enonic sandbox create tutorial_customselector -t essentials --skip-start -f
+enonic project sandbox tutorial_customselector -f
+enonic project build -f
+enonic project deploy tutorial_customselector --skip-start -f
+enonic sandbox start tutorial_customselector -d -f
+```
+
+If the sandbox already exists, start with `enonic project sandbox`. The build uses
+the sandbox JDK and downloads its own Node.js. The Gradle build runs TypeScript
+checks and 11 behavior tests. Its XP dependency baseline is recorded separately
+in `gradle.properties`.
+
+Open [Content Studio](http://localhost:8080/admin/com.enonic.app.contentstudio/main).
+Assign **Custom selector tutorial** to a content project or site, then create a
+**Person** and select a country. The saved country name is the selector's ID.
+
+Stop the sandbox with `enonic sandbox stop -f`; resume it with the start command
+above. Only one CLI-managed sandbox can run at a time.
+
+## Application verification
+
+Verified on December 7, 2026 with Enonic CLI 4.1.4, XP 8.1.4, Content Studio 6.1.2,
+and Guillotine 9.0.2. The documentation's shared version attributes and Tested
+versions table record this stack.
+
+The build used Gradle 9.9.3, XP Gradle plugin 4.2.0, Java 25.0.5.1, Node.js 24.23.0,
+TypeScript 7.0.2, and SWC 1.16.22. Runtime libraries are pinned in
+`gradle/libs.versions.toml`; npm dependencies are locked in `package-lock.json`.
+
+The browser walkthrough used a fresh Essentials sandbox and the current
+`starter-ts`. It covered project creation and application assignment, the five
+static options, saving and reopening `/john-doe`, live case-insensitive search,
+loading additional result pages, and restoring the saved Norway selection.
+Both documented queries ran in Query Playground. The extended query returned
+Norway and 1,275 cities, including Oslo, without GraphQL errors. The API supplied
+222 countries at verification time; these external lists can change.
+
+The chapter builds passed the starter's type checks, lint, and four tests. The
+completed repository also passed the production CI build command on Java 25,
+including all 11 behavior tests.
+
+## Publishing verification
+
+`docs/versions.json` publishes only `stable` from `master`, marked as the latest
+version. This is the rewritten XP 8 tutorial for the new `doc` destination
+configured in Content Studio. The old `guide` is not included as a legacy version.
+The destination content type and location are configured in the developer portal,
+not in the version manifest.
+
+All five pages rendered with the publishing workflow's Docker image and AsciiDoc
+options. Checks covered source includes, navigation, internal anchors, shared
+attributes, images, task structure, and external documentation links.
+
+The repository's default branch is `master`; its documentation workflow is active,
+the `gh-pages` branch exists, and the organization supplies
+`DEVELOPER_PORTAL_WEBHOOK_SECRET` to this repository. The workflow rebuilds on
+documentation changes and changes to application sources included by the chapters.
+It explicitly grants the token permission to update `gh-pages`.
+
+No push, workflow dispatch, or portal publication was performed during validation.
+The remote generation and portal import must be checked after publishing the changes.
+
+For the verification project's `/john-doe` record, the query is:
+
+```graphql
+{
+  guillotine(project: "customselector", branch: "draft") {
+    get(key: "/john-doe") {
+      ... on com_example_tutorial_customselector_Person {
+        data {
+          firstName
+          lastName
+          country
+          countryDetails {
+            country
+            cities
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Run this in Query Playground as a signed-in user with access to the project.
+CountriesNow is an external dependency. Failed or malformed responses are not
+cached; the selector returns a controlled error, while city lookup failures surface
+as GraphQL field errors. Country and city results are cached separately for one hour.

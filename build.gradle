@@ -1,26 +1,46 @@
 plugins {
-    id 'com.enonic.xp.app' version '3.6.2'
-}
-
-app {
-    name = project.appName
-    displayName = 'Guide to custom selector'
-    vendorName = 'Enonic'
-    vendorUrl = 'https://enonic.com'
-    systemVersion = "${xpVersion}"
+    id 'com.enonic.xp.app'
+    id 'com.github.node-gradle.node' version '7.1.0'
 }
 
 dependencies {
-    include "com.enonic.xp:lib-content:${xpVersion}"
-    include "com.enonic.xp:lib-portal:${xpVersion}"
-
-    include 'com.enonic.lib:lib-thymeleaf:2.1.1'
-    include "com.enonic.lib:lib-http-client:3.2.2"
-    include "com.enonic.lib:lib-cache:2.2.1"
+    include xplibs.content
+    include xplibs.portal
+    include libs.thymeleaf
+    include libs.http.client
+    include libs.cache
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
     xp.enonicRepo()
 }
+
+node {
+    download = true
+    version = '24.23.0'
+}
+
+tasks.register('npmBuild', NpmTask) {
+    dependsOn npmInstall
+    args = ['run', 'build']
+    inputs.dir 'src/main/resources'
+    inputs.dir 'scripts'
+    inputs.file 'tsconfig.json'
+    outputs.dir 'build/typescript'
+}
+
+processResources {
+    dependsOn npmBuild
+    exclude '**/*.ts'
+    from('build/typescript')
+}
+
+tasks.register('npmTest', NpmTask) {
+    dependsOn npmBuild
+    args = ['test']
+    inputs.dir 'test'
+    inputs.dir 'build/typescript'
+}
+
+check.dependsOn npmTest

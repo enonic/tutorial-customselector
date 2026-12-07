@@ -1,5 +1,7 @@
 .gradle
 /build/
+/node_modules/
+/.enonic
 .idea
 
 # Ignore Gradle GUI config
