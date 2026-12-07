@@ -454,7 +454,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Build a selector with a static list of countries and save a Person using it. You&#8217;ll need the running sandbox and deployed application from <a href="setup.ahtml">Enonic setup</a>.</p>
+<p>Build a selector with a static list of countries and save a Person using it. Keep <code>enonic dev</code> running in your application folder, as described in <a href="setup.ahtml">Enonic setup</a>.</p>
 </div>
 <div class="paragraph">
 <p>In XP 8, a CustomSelector can get its options from an admin extension implementing <code>contentstudio.customselector</code>. The extension returns item IDs and labels; the content stores the selected ID.</p>
@@ -507,15 +507,7 @@ export function GET(): Response {
 </div>
 </li>
 <li>
-<p><strong>Verify compilation</strong> - From your application folder, run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project build -f</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>The build should succeed with the extension included.</p>
-</div>
+<p><strong>Verify compilation</strong> - Save both files and wait for <code>enonic dev</code> to report a successful build. It automatically deploys the extension to your sandbox.</p>
 </li>
 </ol>
 </div>
@@ -565,16 +557,7 @@ form:
 </div>
 </li>
 <li>
-<p><strong>Deploy the content type</strong> - Run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project build -f
-enonic project deploy tutorial_customselector --skip-start -f</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p><strong>Verify deployment</strong> - In Enonic&#8217;s Applications tool, confirm that <strong>Custom selector tutorial</strong> is started after deployment.</p>
+<p><strong>Verify deployment</strong> - Save the schema and wait for the automatic build and deployment to finish. In Enonic&#8217;s Applications tool, confirm that <strong>Custom selector tutorial</strong> is started.</p>
 </li>
 </ol>
 </div>
@@ -656,7 +639,7 @@ enonic project deploy tutorial_customselector --skip-start -f</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 11:21:52 UTC
+Last updated 2026-12-07 12:23:46 UTC
 </div>
 </div>
 </body>

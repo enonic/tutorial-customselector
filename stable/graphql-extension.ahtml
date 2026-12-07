@@ -533,7 +533,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Install the extension types</strong> - From your application folder, run:</p>
+<p><strong>Install the extension types</strong> - Keep <code>enonic dev</code> running. In a second terminal opened in your application folder, run:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-shell" data-lang="shell">npm install --save-dev @enonic-types/guillotine</code></pre>
@@ -596,13 +596,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 </div>
 </li>
 <li>
-<p><strong>Build and deploy</strong> - Run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project build -f
-enonic project deploy tutorial_customselector --skip-start -f</code></pre>
-</div>
-</div>
+<p><strong>Wait for deployment</strong> - Save the extension and wait for <code>enonic dev</code> to report a successful build and deployment. Redeploying the application also updates Guillotine&#8217;s server-side schema.</p>
 </li>
 <li>
 <p><strong>Verify the schema</strong> - Refresh Query Playground after deployment so it reloads the schema. Check that <code>countryDetails</code> is available under the Person&#8217;s <code>data</code> field in autocomplete or schema documentation.</p>
@@ -670,7 +664,7 @@ enonic project deploy tutorial_customselector --skip-start -f</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 11:21:52 UTC
+Last updated 2026-12-07 12:23:46 UTC
 </div>
 </div>
 </body>

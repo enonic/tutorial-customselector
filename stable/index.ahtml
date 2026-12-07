@@ -456,9 +456,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/country-selector-xp8.png" alt="Person form with first name John, last name Doe, and Norway selected as the country" width="800">
+<img src="images/country-selector-dropdown-xp8.png" alt="Country custom selector with nor entered and an open dropdown showing matching countries, including Norway" width="800">
 </div>
-<div class="title">Figure 1. A Person with Norway selected in Content Studio</div>
+<div class="title">Figure 1. Country is a CustomSelector field. Searching for <code>nor</code> shows matching countries, including Norway.</div>
 </div>
 </div>
 </div>
@@ -488,7 +488,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="tested-versions"><a class="link" href="#tested-versions">Tested versions</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The application and browser walkthrough were verified against these versions on December 7, 2026. Setup commands use the latest available versions; they do not pin your sandbox to this XP release.</p>
+<p>The application and browser walkthrough were verified with releases in the following version lines. Setup commands use the latest available versions.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -498,33 +498,33 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Component</th>
-<th class="tableblock halign-left valign-top">Verified version</th>
+<th class="tableblock halign-left valign-top">Version line</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enonic CLI</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.x</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enonic XP</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">8.1.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8.1.x</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Content Studio</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">6.1.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.1.x</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Guillotine</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">9.0.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.0.x</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">HTTP Client library</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.0.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.0.x</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cache library</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.0.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.0.x</p></td>
 </tr>
 </tbody>
 </table>
@@ -539,7 +539,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 11:21:52 UTC
+Last updated 2026-12-07 12:23:46 UTC
 </div>
 </div>
 </body>
