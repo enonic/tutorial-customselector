@@ -3,7 +3,11 @@ include::.variables.adoc[]
 
 Add a computed GraphQL field that returns cities for the Person's selected country. You'll use the shared API module and saved Person from <<external-data#,the external data chapter>>.
 
+== How Guillotine exposes content
+
 Guillotine generates a GraphQL schema from your content types. It already exposes the stored `country` value. Your extension will add `countryDetails` without adding a field to the content form or storing cities in the content repository.
+
+The <<external-data#caching,caching optimization>> is optional. This chapter works with either version of the shared module.
 
 == Task: Query the stored country
 
@@ -114,10 +118,10 @@ The resolver runs when a query requests `countryDetails`. Queries that only requ
 
 . *Verify the result* - Confirm that `country` is still `"Norway"` and `countryDetails` contains `country: "Norway"` and a `cities` array with city names. The exact list depends on CountriesNow's current data.
 +
-The cities are computed at query time and cached by the application for one hour. They are not stored on John Doe. If CountriesNow fails on an uncached request, GraphQL reports an error for the computed field; check the response's `errors` array.
+The cities are fetched at query time and are not stored on John Doe. If you completed the optional caching task, the shared module reuses each country's city list for one hour. Otherwise, each lookup calls CountriesNow. If that request fails, GraphQL reports an error for the computed field; check the response's `errors` array.
 
 == Summary
 
-You did it! You've built a searchable country selector backed by an external API and extended GraphQL to return cities for the selected country. Your Person content stores the selection, while shared API code and caches supply the external details. 🎉
+You did it! You've built a searchable country selector backed by an external API and extended GraphQL to return cities for the selected country. Your Person content stores the selection, while shared API code supplies the external details. 🎉
 
 For further reading, explore the {guillotine-docs}/stable/extending[Guillotine extension reference]. As an optional challenge, use stable country codes as selector IDs and resolve the display names separately. This would let you handle country name changes without changing the stored identifier.

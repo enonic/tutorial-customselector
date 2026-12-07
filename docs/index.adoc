@@ -9,9 +9,10 @@ image::country-selector-dropdown-xp8.png["Country custom selector with nor enter
 
 == What you'll build
 
-Your application will define a Person content type with first name, last name, and a required country. A CustomSelector input will let editors search countries from the https://countriesnow.space/[CountriesNow API]. The selected country name will be saved with the content.
-
-You'll start with a small static list, then add external data, caching, search, and pagination. In the final chapter, you'll add a computed `countryDetails` field to Guillotine, Enonic's GraphQL API. A query will return the person's stored country together with a list of cities fetched on demand.
+* A Person content type with first name, last name, and a required country saved with the content.
+* A CustomSelector input that starts with a small static country list, then loads countries from the https://countriesnow.space/[CountriesNow API].
+* Search and pagination so editors can find and select a country, with an optional caching optimization to reduce external requests.
+* A computed `countryDetails` field in Guillotine, Enonic's GraphQL API, that returns the selected country and a list of cities fetched on demand.
 
 [#prerequisites]
 == Prerequisites
@@ -33,7 +34,7 @@ The application and browser walkthrough were verified with releases in the follo
 |Content Studio |{cs-version}
 |Guillotine |{guillotine-version}
 |HTTP Client library |{http-client-version}
-|Cache library |{cache-version}
+|Cache library (optional) |{cache-version}
 |===
 
 The {source-repo}[completed application source] is available for comparison as you work through the chapters.

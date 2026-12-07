@@ -11,12 +11,18 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Implement the selector as a `contentstudio.customselector` admin extension. Share
   CountriesNow API access with the Guillotine extension through `/lib/countries`.
 - Use TypeScript for application code and YAML for XP 8 descriptors.
+- Refer to extension code as an implementation or a JavaScript/TypeScript module.
+- Teach fetching, search, pagination, and verification before an optional caching
+  optimization in the external-data chapter. Both paths must support the GraphQL
+  chapter. The completed application includes the caching optimization.
 - Put each independently runnable shell command in its own code block, including
   version checks, directory changes, builds, and deployments. Readers copy and run
   individual code blocks from the developer portal.
 - Use `enonic dev` throughout the reader's workflow to automatically build and
   deploy saved source changes, including Guillotine extensions. Restart it after
   Gradle dependency changes; refresh Query Playground to load schema changes.
+  Describe this to readers as changing Enonic libraries and explain that it
+  requires restarting the build process.
   Keep tutorial commands suited to interactive use, without automation-only `-f`
   flags or redundant manual build/deploy steps.
 - Record verified release lines in `docs/.variables.adoc` and show them in the
@@ -28,6 +34,8 @@ who know basic Enonic application and content-modeling concepts. Use the shared
   tutorial's working result. Use a current Content Studio screenshot for the selector.
 - The agreed tutorial sequence is Introduction, 1 - Enonic setup, 2 - Custom selector,
   3 - External data, and 4 - GraphQL extension. GraphQL is a regular numbered chapter.
+- Start each chapter with one introductory paragraph, then use a heading to
+  introduce technical context or the first task.
 - Publish only `stable` from `master`, marked as latest in `docs/versions.json`.
   The portal destination is a new `doc` entry; do not add the old `guide` as a
   legacy version.

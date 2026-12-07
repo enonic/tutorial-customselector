@@ -4,7 +4,11 @@ include::.variables.adoc[]
 
 Build a selector with a static list of countries and save a Person using it. Keep `enonic dev` running in your application folder, as described in <<setup#,Enonic setup>>.
 
+== How the selector gets options
+
 In XP 8, a CustomSelector can get its options from an admin extension implementing `contentstudio.customselector`. The extension returns item IDs and labels; the content stores the selected ID.
+
+See the Enonic Development Kit's {code-docs}/stable/web/extensions/customselector[Custom Selector extension reference] for the descriptor, request parameters, and response format.
 
 == Task: Register the country extension
 
@@ -17,7 +21,7 @@ Start with five countries so you can verify the connection between the form and 
 include::../src/main/resources/admin/extensions/countries/countries.yaml[]
 ----
 
-. *Create the controller* - In the same directory, create `countries.ts`:
+. *Implement the extension* - In the same directory, create the TypeScript module `countries.ts`:
 +
 [source,typescript]
 ----
@@ -66,11 +70,18 @@ A content project defines where your content lives and which applications supply
 +
 The GraphQL queries later use this identifier.
 
-. *Set access* - Select *Private* on the Read Permissions step. Continue past Roles without assigning additional users; the sandbox's guest login gives you administrator access.
+. *Set access mode* - Select *Public*. This allows anyone to read published content. Draft content still requires project access; the later GraphQL queries run against the draft branch in Query Playground using your administrator session. See Content Studio's {content-studio-docs}/stable/projects#access-mode[access mode documentation] for details.
+
+. *Keep the default roles* - Continue past Roles without assigning additional users; the sandbox's guest login gives you administrator access.
 
 . *Assign the application* - On the Applications step, search for *{app-title}*, select it, and click *Apply* to confirm the selection. Check that the application appears below the selector before selecting *Next*.
 
-. *Verify and create* - Check that the Summary shows `{project-id}` as the identifier, Private as the access mode, and *{app-title}* under Applications. Select *Create Project* and confirm that Content Studio opens the new project.
+. *Verify and create* - Check that the Summary shows `{project-id}` as the identifier, Public as the access mode, and *{app-title}* under Applications.
++
+.Expected project settings, shown in the edit wizard
+image::project-summary-xp8.png[Project summary showing the customselector identifier, Public access, and the Custom selector tutorial application,width=880]
++
+Select *Create Project* and confirm that Content Studio opens the new project. The screenshot shows *Update Project* because it was captured while editing an existing project.
 
 == Task: Save a Person
 
@@ -80,7 +91,7 @@ Create a Person at the project root and verify that the static selector saves it
 
 . *Fill out the form* - Enter *John* as the first name and *Doe* as the last name. Open the Country selector and choose *Norway*.
 +
-The selector should offer the five countries from your controller. The display name becomes *John Doe*.
+The selector should offer the five countries from your implementation. The display name becomes *John Doe*.
 
 . *Save and reopen* - Save the content. Check that its name is `john-doe`, giving it the path `/john-doe`. Close and reopen it, and verify that Norway remains selected.
 +
@@ -92,4 +103,4 @@ You don't need to publish the content. The final chapter queries the draft branc
 
 You've registered an admin extension, connected it to a CustomSelector field, and saved a Person with a country value.
 
-Next, <<external-data#,replace the static list with searchable, cached data from an external API>>.
+Next, <<external-data#,replace the static list with searchable data from an external API>>.

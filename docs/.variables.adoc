@@ -10,6 +10,8 @@
 :xp-url: http://localhost:8080
 :guillotine-docs: https://developer.enonic.com/docs/guillotine
 :cli-docs: https://developer.enonic.com/docs/enonic-cli
+:code-docs: https://developer.enonic.com/docs/code
+:content-studio-docs: https://developer.enonic.com/docs/content-studio
 :intro-tutorial: https://developer.enonic.com/learn/intro
 :source-repo: https://github.com/enonic/tutorial-customselector
 :countries-api: https://countriesnow.space/api/v0.1/countries

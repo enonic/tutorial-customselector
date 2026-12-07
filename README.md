@@ -12,7 +12,9 @@ numbered chapters:
 4. [GraphQL extension](docs/graphql-extension.adoc)
 
 The walkthrough starts from the current TypeScript starter; this repository holds
-the completed application. The application upgrade, chapter rewrite, browser
+the completed application, including the optional caching optimization. The main
+walkthrough works without caching, and the GraphQL chapter supports either path.
+The application upgrade, chapter rewrite, browser
 walkthrough, and local publishing checks are complete.
 
 ## Build and run
@@ -21,10 +23,10 @@ From this checkout, create an isolated sandbox with the latest available XP 8 an
 the Essentials apps. No runtime version flag is needed:
 
 ```sh
-enonic sandbox create tutorial_customselector -t essentials --skip-start
+enonic sandbox create tutorial_customselector -t essentials
 ```
 
-Link this checkout to the sandbox:
+Accept starting the sandbox when prompted. Then link this checkout to it:
 
 ```sh
 enonic project sandbox tutorial_customselector
@@ -40,7 +42,7 @@ If the sandbox already exists, start with `enonic project sandbox`. The build us
 the sandbox JDK and downloads its own Node.js. Development mode starts the linked
 sandbox, builds and deploys the application, and watches for source changes.
 Leave it running to automatically build and deploy your edits. Restart development
-mode after changing Gradle dependencies. Its XP dependency baseline is recorded
+mode after changing Enonic libraries. Its XP dependency baseline is recorded
 separately in `gradle.properties`.
 
 For a full verification build, including TypeScript checks and 11 behavior tests,
