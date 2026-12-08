@@ -445,7 +445,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#how_guillotine_exposes_content">How Guillotine exposes content</a></li>
 <li><a href="#task_query_the_stored_country">Task: Query the stored country</a></li>
 <li><a href="#task_extend_the_schema">Task: Extend the schema</a></li>
-<li><a href="#task_query_country_details">Task: Query country details</a></li>
+<li><a href="#query-country-details">Task: Query country details</a></li>
 <li><a href="#summary">Summary</a></li>
 </ul>
 </div>
@@ -627,7 +627,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 </div>
 </div>
 <div class="sect1">
-<h2 id="task_query_country_details"><a class="link" href="#task_query_country_details">Task: Query country details</a></h2>
+<h2 id="query-country-details"><a class="link" href="#query-country-details">Task: Query country details</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>The resolver runs when a query requests <code>countryDetails</code>. Queries that only request the stored country do not fetch cities.</p>
@@ -682,7 +682,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 14:46:25 UTC
+Last updated 2026-12-08 15:00:30 UTC
 </div>
 </div>
 </body>

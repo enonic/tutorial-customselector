@@ -484,6 +484,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ul>
 </div>
+<div class="paragraph">
+<p>If you want to try the finished application first, <a href="demo.ahtml">run the demo</a>. It creates the sample project and content for you.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -552,7 +555,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 14:46:25 UTC
+Last updated 2026-12-08 15:00:30 UTC
 </div>
 </div>
 </body>
