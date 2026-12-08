@@ -253,4 +253,4 @@ While developing, redeploying the application through `enonic dev` resets its in
 
 Your selector now loads external data, supports search and pagination, and resolves saved selections independently of the current results page. If you completed the optional optimization, it also reuses cached responses to reduce external requests.
 
-Next, <<country-flags#,add country flags and contribute to Content Studio’s CSP>>.
+Next, <<country-flags#,add country flags through your extension>>.

@@ -12,7 +12,7 @@ image::country-selector-flags-xp8.png["Country custom selector with nor entered 
 * A Person content type with first name, last name, and a required country saved with the content.
 * A CustomSelector input that starts with a small static country list, then loads countries from the https://countriesnow.space/[CountriesNow API].
 * Search and pagination so editors can find and select a country, with an optional caching optimization to reduce external requests.
-* Country flag icons, with a CSP contribution that allows Content Studio to load the external images.
+* Country flag icons served through the extension, using Content Studio's default CSP.
 * A computed `countryDetails` field in Guillotine, Enonic's GraphQL API, that returns the selected country and a list of cities fetched on demand.
 
 [#prerequisites]

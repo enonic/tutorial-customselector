@@ -35,7 +35,7 @@ function application(respond) {
         return exports;
     }
     return {load, calls, caches, select(params = {}) {
-        const response = load('/admin/extensions/countries/countries').GET({params});
+        const response = load('/admin/extensions/countries/countries').GET({params, path: '/admin/extension/countries'});
         return {...response, body: JSON.parse(response.body)};
     }};
 }
@@ -127,7 +127,7 @@ test('flags use the permitted host and accompany search and saved selections', (
         ? ok([{name: 'Norway', flag: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg'},
               {name: 'France', flag: 'https://upload.wikimedia.org.evil.example/flag.svg'}])
         : countryResponse());
-    assert.match(app.select({query: 'nor'}).body.hits[0].iconUrl, /^https:\/\/upload\.wikimedia\.org\//);
+    assert.equal(app.select({query: 'nor'}).body.hits[0].iconUrl, '/admin/extension/countries?flag=Norway');
     assert.equal(app.select({ids: 'Norway', start: '99'}).body.hits[0].displayName, 'Norway');
     assert.equal(app.select({ids: 'France'}).body.hits[0].iconUrl, undefined);
 });
@@ -137,4 +137,27 @@ test('flag API failures leave country selection functional', () => {
         ? {status: 503, body: 'Unavailable'} : countryResponse());
     assert.equal(app.select({ids: 'Norway'}).status, 200);
     assert.equal(app.select({ids: 'Norway'}).body.hits[0].iconUrl, undefined);
+});
+
+
+test('flag proxy resolves country names and returns SVG without following redirects', () => {
+    const app = application(params => params.url.endsWith('/flag/images')
+        ? ok([{name: 'Norway', flag: 'https://upload.wikimedia.org/norway.svg'}])
+        : {status: 200, contentType: 'image/svg+xml', bodyStream: '<svg/>'});
+    const response = app.load('/admin/extensions/countries/countries').GET({params: {flag: 'Norway'}});
+    assert.equal(response.status, 200);
+    assert.equal(response.body, '<svg/>');
+    assert.equal(response.contentType, 'image/svg+xml');
+    assert.equal(app.calls[0].followRedirects, false);
+    assert.equal(app.load('/lib/flags').flagResponse('https://example.com').status, 404);
+    assert.equal(app.calls.length, 1);
+});
+
+test('flag proxy rejects redirects and non-image upstream responses', () => {
+    for (const response of [{status: 302, contentType: 'image/svg+xml', body: ''},
+                            {status: 200, contentType: 'text/html', body: '<html/>'}]) {
+        const app = application(params => params.url.endsWith('/flag/images')
+            ? ok([{name: 'Norway', flag: 'https://upload.wikimedia.org/norway.svg'}]) : response);
+        assert.equal(app.load('/lib/flags').flagResponse('Norway').status, 502);
+    }
 });

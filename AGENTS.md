@@ -17,6 +17,9 @@ who know basic Enonic application and content-modeling concepts. Use the shared
   Do not introduce Java, OSGi, or platform internals when a supported TS/JS
   approach exists. If none exists, explain the limitation before expanding scope;
   reconsider the example rather than turning it into a platform-development lesson.
+- Serve flag images through the TypeScript admin extension using the HTTP Client
+  library. Keep Content Studio's default CSP; describe manual CSP configuration
+  as an alternative requiring setup on each installation.
 - Refer to extension code as an implementation or a JavaScript/TypeScript module.
 - Teach fetching, search, pagination, and verification before an optional caching
   optimization in the external-data chapter. Both paths must support the GraphQL

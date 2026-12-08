@@ -7,7 +7,6 @@ on:
     paths:
       - 'docs/**'
       - 'src/main/resources/**'
-      - 'src/main/java/**'
       - '.github/workflows/enonic-docgen.yml'
   workflow_dispatch:
 

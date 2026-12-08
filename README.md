@@ -46,7 +46,7 @@ Leave it running to automatically build and deploy your edits. Restart developme
 mode after changing Enonic libraries. Its XP dependency baseline is recorded
 separately in `gradle.properties`.
 
-For a full verification build, including TypeScript checks and 13 behavior tests,
+For a full verification build, including TypeScript checks and 15 behavior tests,
 run this from a second terminal in the application folder:
 
 ```sh
@@ -79,8 +79,12 @@ Norway and 1,275 cities, including Oslo, without GraphQL errors. The API supplie
 222 countries at verification time; these external lists can change.
 
 The chapter builds passed the starter's type checks, lint, and four tests. The
-completed repository also passed the production CI build command on Java 25,
-including all 13 behavior tests.
+completed repository also passes the full application build, including all 15
+behavior tests.
+
+The TypeScript flag proxy was verified in Content Studio with its default CSP.
+The saved Norway selection and all four `nor` search results loaded SVG images
+through the sandbox origin, with successful responses and no CSP violations.
 
 ## Publishing verification
 

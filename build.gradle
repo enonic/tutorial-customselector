@@ -4,9 +4,6 @@ plugins {
 }
 
 dependencies {
-    implementation xplibs.api.admin
-    implementation xplibs.api.portal
-    compileOnly "org.osgi:org.osgi.service.component.annotations:1.5.1"
     include xplibs.content
     include xplibs.portal
     include libs.thymeleaf
