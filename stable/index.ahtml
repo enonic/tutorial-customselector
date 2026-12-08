@@ -454,6 +454,18 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p>Build a country selector for Content Studio that gets its options from an external API. Then extend the GraphQL API to return cities for the selected country.</p>
 </div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<strong>Just want to see the result?</strong> <a href="demo.ahtml">Run the demo</a> to deploy the finished application and sample content locally without going through the chapters.
+</td>
+</tr>
+</table>
+</div>
 <div class="imageblock">
 <div class="content">
 <img src="images/country-selector-flags-xp8.png" alt="Country custom selector with nor entered and an open dropdown showing matching countries, including Norway" width="800">
@@ -483,9 +495,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>A computed <code>countryDetails</code> field in Guillotine, Enonic&#8217;s GraphQL API, that returns the selected country and a list of cities fetched on demand.</p>
 </li>
 </ul>
-</div>
-<div class="paragraph">
-<p>If you want to try the finished application first, <a href="demo.ahtml">run the demo</a>. It creates the sample project and content for you.</p>
 </div>
 </div>
 </div>
@@ -555,7 +564,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 15:00:30 UTC
+Last updated 2026-12-08 15:03:08 UTC
 </div>
 </div>
 </body>
