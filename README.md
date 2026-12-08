@@ -3,13 +3,14 @@
 An Enonic XP 8 application with a country selector backed by CountriesNow and a
 Guillotine extension that resolves the selected country's cities.
 
-The tutorial starts with an [Introduction](docs/index.adoc), followed by four
+The tutorial starts with an [Introduction](docs/index.adoc), followed by five
 numbered chapters:
 
 1. [Enonic setup](docs/setup.adoc)
 2. [Custom selector](docs/custom-selector.adoc)
 3. [External data](docs/external-data.adoc)
-4. [GraphQL extension](docs/graphql-extension.adoc)
+4. [Country flags](docs/country-flags.adoc)
+5. [GraphQL extension](docs/graphql-extension.adoc)
 
 The walkthrough starts from the current TypeScript starter; this repository holds
 the completed application, including the optional caching optimization. The main
@@ -45,7 +46,7 @@ Leave it running to automatically build and deploy your edits. Restart developme
 mode after changing Enonic libraries. Its XP dependency baseline is recorded
 separately in `gradle.properties`.
 
-For a full verification build, including TypeScript checks and 11 behavior tests,
+For a full verification build, including TypeScript checks and 13 behavior tests,
 run this from a second terminal in the application folder:
 
 ```sh
@@ -79,7 +80,7 @@ Norway and 1,275 cities, including Oslo, without GraphQL errors. The API supplie
 
 The chapter builds passed the starter's type checks, lint, and four tests. The
 completed repository also passed the production CI build command on Java 25,
-including all 11 behavior tests.
+including all 13 behavior tests.
 
 ## Publishing verification
 

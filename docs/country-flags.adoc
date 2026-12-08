@@ -1,0 +1,109 @@
+= Adding country flags
+include::.variables.adoc[]
+:imagesdir: images
+
+Add flags to the country dropdown from <<external-data#,the external data chapter>>. You'll let the browser load flag images by contributing to Content Studio's Content Security Policy (CSP).
+
+== Choosing how to serve images
+
+CountriesNow's `/countries/flag/images` endpoint returns country names and flag URLs hosted on Wikimedia. The selector supports an `iconUrl` on each result, but Content Studio's default image policy blocks that external host.
+
+There are two ways to handle this:
+
+* Proxy the images through your extension. Content Studio loads a URL on its own origin, and your server fetches the flag. This keeps the existing CSP but adds image handling, upstream validation, and traffic to your application.
+* Contribute the image host to Content Studio's CSP when its page loads. The browser then fetches flags directly. This chapter uses that approach and permits only `https://upload.wikimedia.org`.
+
+The contribution must affect Content Studio's page response. Calling `csp()` in the selector's later JSON request cannot change the policy of the already-loaded page. XP's https://developer.enonic.com/docs/code/stable/web/extensions/processors[extension response processor] participates in the host page response instead. It currently requires a Java class registered as an OSGi service; the selector itself remains TypeScript.
+
+== Task: Add flag URLs
+
+Keep the country names as IDs so existing selections and the later GraphQL queries continue to work. Flags are optional decoration: an unavailable flag API must not prevent country selection.
+
+. *Create the flag module* - Create `{app-root}/lib/flags.ts`:
++
+[source,typescript]
+----
+include::../src/main/resources/lib/flags.ts[]
+----
++
+The module accepts image URLs only from the host we'll permit. It returns an empty map if the API fails, leaving the selector usable without icons. This example fetches the flag list on each selector request; the earlier optional caching technique can also be applied to this lookup independently.
+
+. *Add icons to results* - Replace `{app-root}/admin/extensions/countries/countries.ts` with:
++
+[source,typescript]
+----
+include::../src/main/resources/admin/extensions/countries/countries.ts[]
+----
++
+The new `iconUrl` property also accompanies saved-selection lookups. An undefined URL is omitted from the JSON response.
+
+. *Check the initial result* - Wait for `enonic dev` to deploy the changes, then reopen the dropdown. Country names still appear. The browser's developer console reports that the external images violate `img-src`; the next task permits that host.
+
+== Task: Contribute to Content Studio's CSP
+
+XP runs matching extension response processors before sending the admin tool page. Content Studio supports `contentstudio.customselector`, so a processor registered for our `countries` extension can contribute to its policy.
+
+. *Pause development mode* - Press `Ctrl+C`. Changing the build dependencies requires restarting the build process.
+
+. *Add Java dependencies* - Add these entries to the existing `dependencies` block in `build.gradle`:
++
+[source,groovy]
+----
+implementation xplibs.api.admin
+implementation xplibs.api.portal
+compileOnly "org.osgi:org.osgi.service.component.annotations:1.5.1"
+----
++
+These supply the processor interface, request and response types, and service registration annotation.
+
+. *Register the processor* - Create `src/main/java/com/example/tutorial/customselector/FlagsCspProcessor.java`:
++
+[source,java]
+----
+include::../src/main/java/com/example/tutorial/customselector/FlagsCspProcessor.java[]
+----
++
+The registration key must match the extension's application ID and descriptor name. The processor adds the image host to the existing policy and returns the original response. It does not fetch images or replace Content Studio's other directives.
+
+. *Resume development mode* - From the application folder, run:
++
+[source,shell]
+----
+enonic dev
+----
++
+Wait for the Java compilation and deployment to finish.
+
+. *Inspect the existing page* - Before refreshing Content Studio, open your browser's developer tools. Clear the Console and reopen the country dropdown. Check the CSP violation for the Wikimedia image URL; the Network panel may show the request as blocked by CSP. Even though the application has deployed, this browser document still uses the policy it received when it loaded.
+
++
+For example, Chromium may report a message like this (the exact wording varies by browser):
++
+[source,text]
+----
+Loading the image 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg' violates the following Content Security Policy directive: "img-src 'self' data:". The action has been blocked.
+----
++
+This message identifies the blocked image and the old `img-src` directive. Deploying new application code does not replace the policy attached to an existing browser document.
+
+. *Reload Content Studio* - Reload the whole browser page so it receives the updated CSP. Reopening only the dropdown does not reload the page policy. Clear old Console messages and search again: the flag requests should now succeed without new CSP violations.
+
+== Task: Verify the flags
+
+The browser should now load Wikimedia images directly while the selector continues saving country names.
+
+. *Search for countries* - Open John Doe, clear the selected country, and search for `nor`. Confirm that flags appear beside the matching country names.
++
+image::country-selector-flags-xp8.png[Country dropdown showing matching countries with flag icons,width=800]
+
+. *Verify the policy* - In the browser's Network panel, inspect the Content Studio document response. Its `Content-Security-Policy` header should include `https://upload.wikimedia.org` in `img-src`. Confirm that image requests succeed without CSP violations.
+
+. *Restore the selection* - Select Norway, save, and reopen John Doe. Confirm that both its name and flag are displayed. If an image fails, inspect its network response: an upstream failure is separate from a CSP rejection.
++
+image::country-selected-flag-xp8.png[Saved John Doe form with Norway and its flag selected,width=800]
+
+== Summary
+
+You've added country flags and contributed the required image host to Content Studio's CSP without proxying images or disabling its policy.
+
+Next, <<graphql-extension#,extend GraphQL to return cities for the selected country>>.

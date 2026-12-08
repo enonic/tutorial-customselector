@@ -1,4 +1,5 @@
 import type {Request, Response} from '@enonic-types/core';
+import {flagUrls} from '/lib/flags';
 import {fetchCountryList} from '/lib/countries';
 
 type Parameter = string | string[] | undefined;
@@ -27,7 +28,8 @@ export function GET(request: Request): Response {
         const start = offset(request.params.start, 0);
         const count = Math.min(offset(request.params.count, 20), 100);
         const page = ids.length ? matches : matches.slice(start, start + count);
-        const hits = page.map(country => ({id: country, displayName: country}));
+        const flags = flagUrls();
+        const hits = page.map(country => ({id: country, displayName: country, iconUrl: flags[country]}));
 
         return {
             status: 200,

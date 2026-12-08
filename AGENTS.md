@@ -33,7 +33,7 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Include a representative image near the top of the Introduction showing the
   tutorial's working result. Use a current Content Studio screenshot for the selector.
 - The agreed tutorial sequence is Introduction, 1 - Enonic setup, 2 - Custom selector,
-  3 - External data, and 4 - GraphQL extension. GraphQL is a regular numbered chapter.
+  3 - External data, 4 - Country flags, and 5 - GraphQL extension. GraphQL is a regular numbered chapter.
 - Start each chapter with one introductory paragraph, then use a heading to
   introduce technical context or the first task.
 - Publish only `stable` from `master`, marked as latest in `docs/versions.json`.

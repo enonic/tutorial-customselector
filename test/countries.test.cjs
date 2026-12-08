@@ -11,7 +11,7 @@ function application(respond) {
     function load(path) {
         if (modules[path]) return modules[path];
         if (path === '/lib/http-client') return {request(params) {
-            calls.push(params);
+            if (!params.url.endsWith('/flag/images')) calls.push(params);
             return respond(params);
         }};
         if (path === '/lib/cache') return {newCache({size}) {
@@ -119,4 +119,22 @@ test('GraphQL extension registers app-specific types and resolves cities only on
     assert.equal(app.calls.length, 0);
     const result = resolve({source: {country: 'Norway'}});
     assert.deepEqual(JSON.parse(JSON.stringify(result)), {country: 'Norway', cities: ['Oslo']});
+});
+
+
+test('flags use the permitted host and accompany search and saved selections', () => {
+    const app = application(params => params.url.endsWith('/flag/images')
+        ? ok([{name: 'Norway', flag: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg'},
+              {name: 'France', flag: 'https://upload.wikimedia.org.evil.example/flag.svg'}])
+        : countryResponse());
+    assert.match(app.select({query: 'nor'}).body.hits[0].iconUrl, /^https:\/\/upload\.wikimedia\.org\//);
+    assert.equal(app.select({ids: 'Norway', start: '99'}).body.hits[0].displayName, 'Norway');
+    assert.equal(app.select({ids: 'France'}).body.hits[0].iconUrl, undefined);
+});
+
+test('flag API failures leave country selection functional', () => {
+    const app = application(params => params.url.endsWith('/flag/images')
+        ? {status: 503, body: 'Unavailable'} : countryResponse());
+    assert.equal(app.select({ids: 'Norway'}).status, 200);
+    assert.equal(app.select({ids: 'Norway'}).body.hits[0].iconUrl, undefined);
 });
