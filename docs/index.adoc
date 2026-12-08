@@ -4,6 +4,8 @@ include::.variables.adoc[]
 
 Build a country selector for Content Studio that gets its options from an external API. Then extend the GraphQL API to return cities for the selected country.
 
+TIP: *Just want to see the result?* <<demo#,Run the demo>> to deploy the finished application and sample content locally without going through the chapters.
+
 .Country is a CustomSelector field. Searching for `nor` shows matching countries, including Norway with its flag.
 image::country-selector-flags-xp8.png["Country custom selector with nor entered and an open dropdown showing matching countries, including Norway",width=800]
 
@@ -14,8 +16,6 @@ image::country-selector-flags-xp8.png["Country custom selector with nor entered 
 * Search and pagination so editors can find and select a country, with an optional caching optimization to reduce external requests.
 * Country flag icons served through the extension, using Content Studio's default CSP.
 * A computed `countryDetails` field in Guillotine, Enonic's GraphQL API, that returns the selected country and a list of cities fetched on demand.
-
-If you want to try the finished application first, <<demo#,run the demo>>. It creates the sample project and content for you.
 
 [#prerequisites]
 == Prerequisites
