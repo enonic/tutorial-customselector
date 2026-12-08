@@ -6,7 +6,7 @@ Run the finished custom selector application without following the chapters. The
 
 == Before you start
 
-Install the {cli-docs}/stable/install[Enonic CLI] and check the <<index#prerequisites,tutorial prerequisites>>. You'll need internet access to download the app and fetch countries, flags, and cities.
+Install the {cli-docs}/stable/install[Enonic CLI] and Git, and check the <<index#prerequisites,tutorial prerequisites>>. You'll need internet access to download the app and fetch countries, flags, and cities.
 
 The demo uses its own sandbox and source folder. Starting it stops any other CLI-managed sandbox using the default ports. The demo keeps the tutorial's application ID and content project identifier, so the same GraphQL queries work in either sandbox.
 
@@ -23,11 +23,11 @@ enonic sandbox create {demo-sandbox-name} -t essentials
 +
 Accept starting the sandbox when prompted. The CLI selects the latest available XP release.
 
-. *Get the application* - In a new terminal, from your shared source workspace, such as `enonic-tutorials`, run:
+. *Clone the repository* - In a new terminal, from your shared source workspace, such as `enonic-tutorials`, run:
 +
 [source,shell,subs="attributes+"]
 ----
-enonic project create {app-name} -r tutorial-customselector -s {demo-sandbox-name} -d {demo-app-dir}
+git clone {source-repo}.git {demo-app-dir}
 ----
 
 . *Enter the application folder* - Run:
@@ -35,6 +35,13 @@ enonic project create {app-name} -r tutorial-customselector -s {demo-sandbox-nam
 [source,shell,subs="attributes+"]
 ----
 cd {demo-app-dir}
+----
+
+. *Link the demo sandbox* - From the application folder, run:
++
+[source,shell,subs="attributes+"]
+----
+enonic project sandbox {demo-sandbox-name}
 ----
 
 . *Start development mode* - Run:
@@ -46,7 +53,7 @@ enonic dev
 +
 Wait for the build and deployment to finish. Leave this terminal running to automatically build and deploy any source changes. Press `Ctrl+C` to stop the watcher.
 
-. *Open the sample content* - Visit your sandbox: {xp-url}[{xp-url},window=_blank]. Use *Log In as Guest*, open Content Studio, and select the *{project-title}* project. Open *John Doe* and confirm that Country shows Norway with its flag.
+. *Open the sample content* - Visit your sandbox: {xp-url}[{xp-url},window=_blank]. Use *Log In As Guest*, open Content Studio, and select the *{project-title}* project. Open *John Doe* and confirm that Country shows Norway with its flag.
 +
 image::country-selected-flag-xp8.png[John Doe in Content Studio with Norway and its flag selected,width=800]
 
