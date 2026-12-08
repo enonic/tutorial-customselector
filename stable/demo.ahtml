@@ -461,7 +461,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="before_you_start"><a class="link" href="#before_you_start">Before you start</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Install the <a href="https://developer.enonic.com/docs/enonic-cli/stable/install">Enonic CLI</a> and check the <a href="index.ahtml#prerequisites">tutorial prerequisites</a>. You&#8217;ll need internet access to download the app and fetch countries, flags, and cities.</p>
+<p>Install the <a href="https://developer.enonic.com/docs/enonic-cli/stable/install">Enonic CLI</a> and Git, and check the <a href="index.ahtml#prerequisites">tutorial prerequisites</a>. You&#8217;ll need internet access to download the app and fetch countries, flags, and cities.</p>
 </div>
 <div class="paragraph">
 <p>The demo uses its own sandbox and source folder. Starting it stops any other CLI-managed sandbox using the default ports. The demo keeps the tutorial&#8217;s application ID and content project identifier, so the same GraphQL queries work in either sandbox.</p>
@@ -488,10 +488,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p><strong>Get the application</strong> - In a new terminal, from your shared source workspace, such as <code>enonic-tutorials</code>, run:</p>
+<p><strong>Clone the repository</strong> - In a new terminal, from your shared source workspace, such as <code>enonic-tutorials</code>, run:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project create com.example.tutorial.customselector -r tutorial-customselector -s demo_customselector -d demo-customselector-enonic</code></pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">git clone https://github.com/enonic/tutorial-customselector.git demo-customselector-enonic</code></pre>
 </div>
 </div>
 </li>
@@ -500,6 +500,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-shell" data-lang="shell">cd demo-customselector-enonic</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Link the demo sandbox</strong> - From the application folder, run:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project sandbox demo_customselector</code></pre>
 </div>
 </div>
 </li>
@@ -515,7 +523,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p><strong>Open the sample content</strong> - Visit your sandbox: <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>. Use <strong>Log In as Guest</strong>, open Content Studio, and select the <strong>Custom selector tutorial</strong> project. Open <strong>John Doe</strong> and confirm that Country shows Norway with its flag.</p>
+<p><strong>Open the sample content</strong> - Visit your sandbox: <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>. Use <strong>Log In As Guest</strong>, open Content Studio, and select the <strong>Custom selector tutorial</strong> project. Open <strong>John Doe</strong> and confirm that Country shows Norway with its flag.</p>
 <div class="imageblock">
 <div class="content">
 <img src="images/country-selected-flag-xp8.png" alt="John Doe in Content Studio with Norway and its flag selected" width="800">
@@ -572,7 +580,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 15:03:08 UTC
+Last updated 2026-12-08 16:17:04 UTC
 </div>
 </div>
 </body>
