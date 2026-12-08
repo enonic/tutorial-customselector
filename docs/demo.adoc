@@ -44,14 +44,14 @@ cd {demo-app-dir}
 enonic project sandbox {demo-sandbox-name}
 ----
 
-. *Start development mode* - Run:
+. *Build and deploy the application* - Run:
 +
 [source,shell]
 ----
-enonic dev
+enonic project deploy
 ----
 +
-Wait for the build and deployment to finish. Leave this terminal running to automatically build and deploy any source changes. Press `Ctrl+C` to stop the watcher.
+The CLI builds the application and deploys it to the linked demo sandbox. Wait for deployment to finish before opening Content Studio.
 
 . *Open the sample content* - Visit your sandbox: {xp-url}[{xp-url},window=_blank]. Use *Log In As Guest*, open Content Studio, and select the *{project-title}* project. Open *John Doe* and confirm that Country shows Norway with its flag.
 +

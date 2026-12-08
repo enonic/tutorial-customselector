@@ -31,7 +31,7 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Put each independently runnable shell command in its own code block, including
   version checks, directory changes, builds, and deployments. Readers copy and run
   individual code blocks from the developer portal.
-- Use `enonic dev` throughout the reader's workflow to automatically build and
+- Use `enonic dev` throughout the numbered chapters to automatically build and
   deploy saved source changes, including Guillotine extensions. Restart it after
   Gradle dependency changes; refresh Query Playground to load schema changes.
   Describe this to readers as changing Enonic libraries and explain that it
@@ -50,6 +50,8 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Keep Demo unnumbered after the chapters. Use `demo_customselector` and
   `demo-customselector-enonic` to isolate it from the walkthrough, retaining the
   same application ID and content project identifier in the separate sandbox.
+  Clone this repository, link the demo sandbox, and use `enonic project deploy`
+  for a single build and deployment. Do not use `enonic dev` in the demo.
 - Start each chapter with one introductory paragraph, then use a heading to
   introduce technical context or the first task.
 - Publish only `stable` from `master`, marked as latest in `docs/versions.json`.
