@@ -45,7 +45,7 @@ enonic sandbox create {sandbox-name} -t essentials
 +
 The CLI selects the latest XP release. Accept starting the sandbox when prompted. The sandbox is managed separately from your source workspace.
 
-. *Open Enonic* - Visit {xp-url}[your sandbox welcome page].
+. *Visit your sandbox*: {xp-url}[{xp-url},window=_blank].
 
 . *Verify the applications* - On the sandbox welcome page, confirm that Content Studio and Guillotine are listed.
 
