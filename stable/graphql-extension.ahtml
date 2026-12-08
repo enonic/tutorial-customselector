@@ -475,13 +475,22 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p>First, verify that Guillotine can read your saved Person from the draft branch.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Guillotine must be installed and started, as described in <a href="setup.ahtml">Enonic setup</a>.
+</td>
+</tr>
+</table>
+</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
 <p><strong>Open Query Playground</strong> - In Content Studio, select the <strong>Custom selector tutorial</strong> project and open <strong>Query Playground</strong> from the left navigation. Select <strong>Draft</strong> above the query editor.</p>
-<div class="paragraph">
-<p>Guillotine must be installed and started, as described in <a href="setup.ahtml">Enonic setup</a>.</p>
-</div>
 </li>
 <li>
 <p><strong>Run the query</strong> - Replace the editor&#8217;s existing query with the following, then click <strong>Execute query</strong>:</p>
@@ -673,7 +682,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-07 14:12:30 UTC
+Last updated 2026-12-08 12:49:34 UTC
 </div>
 </div>
 </body>
