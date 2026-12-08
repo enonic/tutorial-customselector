@@ -857,14 +857,14 @@ export function fetchCityList(country: string): string[] {
 <p>Your selector now loads external data, supports search and pagination, and resolves saved selections independently of the current results page. If you completed the optional optimization, it also reuses cached responses to reduce external requests.</p>
 </div>
 <div class="paragraph">
-<p>Next, <a href="country-flags.ahtml">add country flags and contribute to Content Studio’s CSP</a>.</p>
+<p>Next, <a href="country-flags.ahtml">add country flags through your extension</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 13:19:51 UTC
+Last updated 2026-12-08 14:18:05 UTC
 </div>
 </div>
 </body>

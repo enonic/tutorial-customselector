@@ -477,7 +477,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>Search and pagination so editors can find and select a country, with an optional caching optimization to reduce external requests.</p>
 </li>
 <li>
-<p>Country flag icons, with a CSP contribution that allows Content Studio to load the external images.</p>
+<p>Country flag icons served through the extension, using Content Studio&#8217;s default CSP.</p>
 </li>
 <li>
 <p>A computed <code>countryDetails</code> field in Guillotine, Enonic&#8217;s GraphQL API, that returns the selected country and a list of cities fetched on demand.</p>
@@ -552,7 +552,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 13:19:51 UTC
+Last updated 2026-12-08 14:18:05 UTC
 </div>
 </div>
 </body>
