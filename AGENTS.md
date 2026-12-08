@@ -11,6 +11,12 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Implement the selector as a `contentstudio.customselector` admin extension. Share
   CountriesNow API access with the Guillotine extension through `/lib/countries`.
 - Use TypeScript for application code and YAML for XP 8 descriptors.
+- Write for frontend developers working in TypeScript and JavaScript. Prefer the
+  simplest supported Enonic libraries, conventions, and extension mechanisms that
+  achieve the learning objective. Keep dependencies and infrastructure minimal.
+  Do not introduce Java, OSGi, or platform internals when a supported TS/JS
+  approach exists. If none exists, explain the limitation before expanding scope;
+  reconsider the example rather than turning it into a platform-development lesson.
 - Refer to extension code as an implementation or a JavaScript/TypeScript module.
 - Teach fetching, search, pagination, and verification before an optional caching
   optimization in the external-data chapter. Both paths must support the GraphQL
