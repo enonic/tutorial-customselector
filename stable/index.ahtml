@@ -517,27 +517,27 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enonic CLI</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enonic XP</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">8.1.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8.1</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Content Studio</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">6.1.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.1</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Guillotine</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">9.0.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.0</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">HTTP Client library</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.0.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.0</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cache library (optional)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.0.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.0</p></td>
 </tr>
 </tbody>
 </table>
@@ -552,7 +552,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 13:12:13 UTC
+Last updated 2026-12-08 13:19:51 UTC
 </div>
 </div>
 </body>
