@@ -9,7 +9,7 @@ numbered chapters:
 1. [Enonic setup](docs/setup.adoc)
 2. [Custom selector](docs/custom-selector.adoc)
 3. [External data](docs/external-data.adoc)
-4. [Country flags](docs/country-flags.adoc)
+4. [Adding icons](docs/adding-icons.adoc)
 5. [GraphQL extension](docs/graphql-extension.adoc)
 
 The walkthrough starts from the current TypeScript starter; this repository holds

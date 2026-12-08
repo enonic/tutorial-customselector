@@ -194,7 +194,7 @@ If countries don't load, check your network connection and the sandbox's `server
 [#caching]
 == Task: Optimize fetching with caching (optional)
 
-Your selector now works without caching. Each search, page request, and saved-selection lookup fetches the country list again. Caching can reduce these external requests and the time spent waiting for them. You can skip this task and continue to <<country-flags#,the country flags chapter>>; both versions of the shared module support it.
+Your selector now works without caching. Each search, page request, and saved-selection lookup fetches the country list again. Caching can reduce these external requests and the time spent waiting for them. You can skip this task and continue to <<adding-icons#,the Adding icons chapter>>; both versions of the shared module support it.
 
 This optimization keeps successful responses in memory for one hour. Changes at CountriesNow can remain invisible until the cached entry expires and a later request fetches fresh data. Refreshing Content Studio does not clear this server-side cache. There is no automatic notification when the external data changes, so choose an expiration time that suits your freshness requirements.
 
@@ -253,4 +253,4 @@ While developing, redeploying the application through `enonic dev` resets its in
 
 Your selector now loads external data, supports search and pagination, and resolves saved selections independently of the current results page. If you completed the optional optimization, it also reuses cached responses to reduce external requests.
 
-Next, <<country-flags#,add country flags through your extension>>.
+Next, <<adding-icons#,add icons to your selector using country flags>>.

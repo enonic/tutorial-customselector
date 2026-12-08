@@ -1,8 +1,8 @@
-= Adding country flags
+= Adding icons
 include::.variables.adoc[]
 :imagesdir: images
 
-Add flags to the country dropdown from <<external-data#,the external data chapter>>. You'll serve the images through your TypeScript extension so they work with Content Studio's default Content Security Policy (CSP).
+Add country flags as icons in the custom selector results from <<external-data#,the external data chapter>>. You'll serve the images through your TypeScript extension so they work with Content Studio's default Content Security Policy (CSP).
 
 == Choosing how to serve images
 
