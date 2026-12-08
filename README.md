@@ -65,7 +65,7 @@ at a time.
 
 The [Tested versions table](docs/index.adoc#tested-versions) lists the release lines
 used to verify the tutorial. Documentation uses minor version lines such as
-`8.1.x`, without testing dates or patch versions.
+`8.1`, without testing dates or patch versions.
 
 Build dependencies are specified in the Gradle configuration and
 `gradle/libs.versions.toml`; npm dependencies are locked in `package-lock.json`.

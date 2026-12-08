@@ -15,9 +15,9 @@
 :intro-tutorial: https://developer.enonic.com/learn/intro
 :source-repo: https://github.com/enonic/tutorial-customselector
 :countries-api: https://countriesnow.space/api/v0.1/countries
-:cli-version: 4.1.x
-:xp-version: 8.1.x
-:cs-version: 6.1.x
-:guillotine-version: 9.0.x
-:http-client-version: 4.0.x
-:cache-version: 3.0.x
+:cli-version: 4.1
+:xp-version: 8.1
+:cs-version: 6.1
+:guillotine-version: 9.0
+:http-client-version: 4.0
+:cache-version: 3.0

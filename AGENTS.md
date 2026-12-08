@@ -26,7 +26,7 @@ who know basic Enonic application and content-modeling concepts. Use the shared
   Keep tutorial commands suited to interactive use, without automation-only `-f`
   flags or redundant manual build/deploy steps.
 - Record verified release lines in `docs/.variables.adoc` and show them in the
-  Introduction's Tested versions table. Use minor version lines such as `8.1.x`;
+  Introduction's Tested versions table. Use minor version lines such as `8.1`;
   use major-only lines only when compatibility across the major is established.
   Omit testing dates and exact patch versions from documentation and the README.
   Distinguish application verification from completing the reader's walkthrough.
