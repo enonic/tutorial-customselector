@@ -512,14 +512,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p><strong>Start development mode</strong> - Run:</p>
+<p><strong>Build and deploy the application</strong> - Run:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic dev</code></pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project deploy</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Wait for the build and deployment to finish. Leave this terminal running to automatically build and deploy any source changes. Press <code>Ctrl+C</code> to stop the watcher.</p>
+<p>The CLI builds the application and deploys it to the linked demo sandbox. Wait for deployment to finish before opening Content Studio.</p>
 </div>
 </li>
 <li>
@@ -580,7 +580,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:17:04 UTC
+Last updated 2026-12-08 16:35:13 UTC
 </div>
 </div>
 </body>
