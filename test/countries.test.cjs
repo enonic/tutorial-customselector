@@ -148,8 +148,10 @@ test('flag proxy resolves country names and returns SVG without following redire
     assert.equal(response.status, 200);
     assert.equal(response.body, '<svg/>');
     assert.equal(response.contentType, 'image/svg+xml');
+    assert.equal(response.headers['Cache-Control'], 'private, max-age=31536000');
     assert.equal(app.calls[0].followRedirects, false);
     assert.equal(app.load('/lib/flags').flagResponse('https://example.com').status, 404);
+    assert.equal(app.load('/lib/flags').flagResponse('https://example.com').headers['Cache-Control'], 'no-store');
     assert.equal(app.calls.length, 1);
 });
 
@@ -159,5 +161,6 @@ test('flag proxy rejects redirects and non-image upstream responses', () => {
         const app = application(params => params.url.endsWith('/flag/images')
             ? ok([{name: 'Norway', flag: 'https://upload.wikimedia.org/norway.svg'}]) : response);
         assert.equal(app.load('/lib/flags').flagResponse('Norway').status, 502);
+        assert.equal(app.load('/lib/flags').flagResponse('Norway').headers['Cache-Control'], 'no-store');
     }
 });

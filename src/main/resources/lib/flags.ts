@@ -30,7 +30,7 @@ export function flagUrls(): Record<string, string> {
 export function flagResponse(country: string): Response {
     const url = flagUrls()[country];
     if (!url) {
-        return {status: 404, contentType: 'text/plain', body: 'Flag not found'};
+        return {status: 404, contentType: 'text/plain', body: 'Flag not found', headers: {'Cache-Control': 'no-store'}};
     }
     try {
         const response = request({
@@ -48,12 +48,13 @@ export function flagResponse(country: string): Response {
             contentType: 'image/svg+xml',
             body: response.bodyStream,
             headers: {
+                'Cache-Control': 'private, max-age=31536000',
                 'X-Content-Type-Options': 'nosniff',
                 'Content-Disposition': 'attachment; filename="flag.svg"',
             },
         };
     } catch (error) {
         log.error('Country flag unavailable: %s', String(error));
-        return {status: 502, contentType: 'text/plain', body: 'Flag unavailable'};
+        return {status: 502, contentType: 'text/plain', body: 'Flag unavailable', headers: {'Cache-Control': 'no-store'}};
     }
 }

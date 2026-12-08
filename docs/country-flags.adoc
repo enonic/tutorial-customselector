@@ -57,7 +57,9 @@ include::../src/main/resources/lib/flags.ts[]
 +
 The response declares the SVG content type and disables MIME sniffing. The attachment header makes opening the image URL directly download the file; it can still be displayed as an image in the selector.
 +
-This example fetches the flag list for each lookup. The earlier optional caching technique can be applied to it independently if you want to reduce external requests.
+Successful images use `Cache-Control: private, max-age=31536000`, allowing the browser to reuse them for one year. Flags rarely change, so repeated displays can avoid both the proxy request and its upstream fetches. Error responses use `no-store`, so a failed lookup does not leave a cached failure. The URLs are not versioned, so the response does not claim to be `immutable`. To force a changed flag to load before expiry, clear the browser cache or change its image URL.
++
+This browser cache is separate from the optional server-side Cache library. When an image request reaches the proxy, it still fetches the flag list and image. The earlier optional caching technique can also be applied to flag lookups if needed.
 
 . *Add local image URLs* - Replace `{app-root}/admin/extensions/countries/countries.ts` with:
 +
@@ -79,6 +81,8 @@ The browser now loads images through the extension while country values stay unc
 image::country-selector-flags-xp8.png[Country dropdown showing matching countries with flag icons,width=800]
 
 . *Inspect image requests* - Clear the old Console messages. In the Network panel, confirm that flag requests use your sandbox's origin and include a `flag` query parameter. They should return `200` with the `image/svg+xml` content type, without new CSP violations. Content Studio's document policy can keep its default `img-src 'self' data:` directive.
++
+Check the image response's `Cache-Control` header, then reopen the dropdown with the developer tools' *Disable cache* option turned off. The browser can reuse the flags from memory or disk cache.
 +
 The proxy needs no CSP reload. If you choose the manual configuration alternative instead, you must reload the whole Content Studio browser page after changing its policy. Reopening a dropdown does not replace the CSP attached to an existing document.
 
