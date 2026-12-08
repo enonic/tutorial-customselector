@@ -10,37 +10,9 @@ CountriesNow's `/countries/flag/images` endpoint returns country names and flag 
 
 There are three approaches:
 
-* Proxy the images through your extension. Content Studio loads an image from its own origin, and your server fetches the flag. This chapter uses that approach: it works with the HTTP Client library already installed and needs no Content Studio configuration changes.
-* Configure Content Studio to allow the image host. In Content Studio 6.1 and later, set `contentSecurityPolicy.header = img-src https://upload.wikimedia.org` in `$XP_HOME/config/com.enonic.app.contentstudio.cfg`. This adds the host to the default policy, but anyone installing the application must manually configure each Content Studio installation and reload its browser page. The application does not carry this configuration with it. See the {content-studio-docs}/stable/config#content-security-policy[Content Studio CSP configuration reference]. Content Studio 6.0 replaces the entire policy instead, so this single-directive configuration is not suitable there.
-* Contribute to the host page policy programmatically. This requires integration with the admin tool's page response, beyond the selector's TypeScript request handler. See the {code-docs}/stable/web/extensions/processors[extension response processor reference] for that separate platform mechanism.
-
-Calling `csp()` in the selector's JSON or image request cannot change the policy of the already-loaded Content Studio page. The proxy avoids that issue: the browser loads a local image URL permitted by `img-src 'self'`. The server's HTTP Client request to Wikimedia is not governed by the browser's CSP.
-
-== Task: Observe the blocked image
-
-First, use a direct external image URL to see why the proxy is useful.
-
-. *Try a direct flag URL* - In `{app-root}/admin/extensions/countries/countries.ts`, temporarily replace the `hits` mapping with:
-+
-[source,typescript]
-----
-const hits = page.map(country => ({
-    id: country,
-    displayName: country,
-    iconUrl: country === 'Norway'
-        ? 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg'
-        : undefined,
-}));
-----
-
-. *Inspect the browser console* - Wait for `enonic dev` to deploy the change. Open John Doe in Content Studio and inspect the Console in your browser's developer tools. On an installation with the default CSP, Norway's image is blocked. For example, Chromium may report this message (wording varies by browser):
-+
-[source,text]
-----
-Loading the image 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg' violates the following Content Security Policy directive: "img-src 'self' data:". The action has been blocked.
-----
-+
-If your installation already permits Wikimedia, you won't see this error. The Network panel shows whether the image loads successfully or is blocked by CSP.
+. *Proxy the images through your extension.* This chapter uses the HTTP Client library to serve flags from your own origin, with no Content Studio configuration changes.
+. *Configure Content Studio to allow the image host.* Requires manual setup on every installation and a Content Studio reload. See the {content-studio-docs}/stable/config#content-security-policy[CSP configuration reference].
+. *Contribute to the host page's CSP.* See the {code-docs}/stable/web/extensions/processors[extension response processor documentation].
 
 == Task: Serve flags through the extension
 
@@ -53,13 +25,13 @@ Keep country names as IDs so existing selections and the later GraphQL queries c
 include::../src/main/resources/lib/flags.ts[]
 ----
 +
-`flagUrls` accepts URLs only from Wikimedia and returns an empty map if the lookup fails. `flagResponse` resolves a country name to one of those URLs and serves its SVG image. The image request identifies the application with a `User-Agent`, which Wikimedia requires for server-side clients. It rejects redirects and unexpected content types. Callers supply a country name, never an arbitrary upstream URL.
+This module runs server-side in XP. `flagUrls` fetches the flag list, keeps only Wikimedia URLs, and returns an empty map if the lookup fails. `flagResponse` resolves a country name to one of those URLs and serves its SVG image. The image request identifies the application with a `User-Agent` and rejects redirects and unexpected content types. Callers supply a country name, never an arbitrary upstream URL.
 +
 The response declares the SVG content type and disables MIME sniffing. The attachment header makes opening the image URL directly download the file; it can still be displayed as an image in the selector.
 +
 Successful images use `Cache-Control: private, max-age=31536000`, allowing the browser to reuse them for one year. Flags rarely change, so repeated displays can avoid both the proxy request and its upstream fetches. Error responses use `no-store`, so a failed lookup does not leave a cached failure. The URLs are not versioned, so the response does not claim to be `immutable`. To force a changed flag to load before expiry, clear the browser cache or change its image URL.
 +
-This browser cache is separate from the optional server-side Cache library. When an image request reaches the proxy, it still fetches the flag list and image. The earlier optional caching technique can also be applied to flag lookups if needed.
+Browser caching applies to the images. Each selector lookup still fetches the flag list, and each uncached image request fetches both the list and its image. The <<external-data#caching,optional server-side caching technique>> can also be applied to flag lookups if needed.
 
 . *Add local image URLs* - Replace `{app-root}/admin/extensions/countries/countries.ts` with:
 +
@@ -76,22 +48,20 @@ A request with `flag=Norway` returns the image. Other requests return selector r
 
 The browser now loads images through the extension while country values stay unchanged.
 
-. *Search for countries* - Reopen John Doe, clear the selected country, and search for `nor`. Confirm that flags appear beside the matching country names.
+. *Search for countries* - Open your browser's developer tools and select the Network panel. Leave *Disable cache* unchecked. Reopen John Doe, clear the selected country, and search for `nor`. Confirm that flags appear beside the matching country names.
 +
 image::country-selector-flags-xp8.png[Country dropdown showing matching countries with flag icons,width=800]
 
-. *Inspect image requests* - Clear the old Console messages. In the Network panel, confirm that flag requests use your sandbox's origin and include a `flag` query parameter. They should return `200` with the `image/svg+xml` content type, without new CSP violations. Content Studio's document policy can keep its default `img-src 'self' data:` directive.
+. *Inspect image requests* - In the Network panel, confirm that flag requests use your sandbox's origin and include a `flag` query parameter. They should return `200` with the `image/svg+xml` content type; some may already be served from the browser cache. Check the Console for image-loading errors.
 +
-Check the image response's `Cache-Control` header, then reopen the dropdown with the developer tools' *Disable cache* option turned off. The browser can reuse the flags from memory or disk cache.
-+
-The proxy needs no CSP reload. If you choose the manual configuration alternative instead, you must reload the whole Content Studio browser page after changing its policy. Reopening a dropdown does not replace the CSP attached to an existing document.
+Check that the image response's `Cache-Control` header contains `private, max-age=31536000`, then reopen the dropdown. The browser can reuse the flags from memory or disk cache.
 
-. *Restore the selection* - Select Norway, save, and reopen John Doe. Confirm that both its name and flag appear. If an image fails, inspect the image request and check the sandbox log for `Country flag unavailable`. The country remains selectable even when an image cannot be loaded.
+. *Restore the selection* - Select Norway, save, and reopen John Doe. Confirm that both its name and flag appear. If icons are missing, check the sandbox log for `Country flags unavailable` (flag list lookup) or `Country flag unavailable` (image fetch), and inspect any failed image requests. The country remains selectable even when an image cannot be loaded.
 +
 image::country-selected-flag-xp8.png[Saved John Doe form with Norway and its flag selected,width=800]
 
 == Summary
 
-You've added country flags using a TypeScript image proxy. The browser loads images from the same origin as Content Studio, so its default CSP stays in place and each installation needs no additional configuration.
+You've added icons to your custom selector using country flags served through the extension. The browser caches the images, and Content Studio's default CSP stays in place without additional configuration.
 
 Next, <<graphql-extension#,extend GraphQL to return cities for the selected country>>.
