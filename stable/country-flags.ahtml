@@ -566,7 +566,7 @@ export function flagUrls(): Record&lt;string, string&gt; {
 export function flagResponse(country: string): Response {
     const url = flagUrls()[country];
     if (!url) {
-        return {status: 404, contentType: 'text/plain', body: 'Flag not found'};
+        return {status: 404, contentType: 'text/plain', body: 'Flag not found', headers: {'Cache-Control': 'no-store'}};
     }
     try {
         const response = request({
@@ -584,13 +584,14 @@ export function flagResponse(country: string): Response {
             contentType: 'image/svg+xml',
             body: response.bodyStream,
             headers: {
+                'Cache-Control': 'private, max-age=31536000',
                 'X-Content-Type-Options': 'nosniff',
                 'Content-Disposition': 'attachment; filename="flag.svg"',
             },
         };
     } catch (error) {
         log.error('Country flag unavailable: %s', String(error));
-        return {status: 502, contentType: 'text/plain', body: 'Flag unavailable'};
+        return {status: 502, contentType: 'text/plain', body: 'Flag unavailable', headers: {'Cache-Control': 'no-store'}};
     }
 }</code></pre>
 </div>
@@ -602,7 +603,10 @@ export function flagResponse(country: string): Response {
 <p>The response declares the SVG content type and disables MIME sniffing. The attachment header makes opening the image URL directly download the file; it can still be displayed as an image in the selector.</p>
 </div>
 <div class="paragraph">
-<p>This example fetches the flag list for each lookup. The earlier optional caching technique can be applied to it independently if you want to reduce external requests.</p>
+<p>Successful images use <code>Cache-Control: private, max-age=31536000</code>, allowing the browser to reuse them for one year. Flags rarely change, so repeated displays can avoid both the proxy request and its upstream fetches. Error responses use <code>no-store</code>, so a failed lookup does not leave a cached failure. The URLs are not versioned, so the response does not claim to be <code>immutable</code>. To force a changed flag to load before expiry, clear the browser cache or change its image URL.</p>
+</div>
+<div class="paragraph">
+<p>This browser cache is separate from the optional server-side Cache library. When an image request reaches the proxy, it still fetches the flag list and image. The earlier optional caching technique can also be applied to flag lookups if needed.</p>
 </div>
 </li>
 <li>
@@ -695,6 +699,9 @@ export function GET(request: Request): Response {
 <li>
 <p><strong>Inspect image requests</strong> - Clear the old Console messages. In the Network panel, confirm that flag requests use your sandbox&#8217;s origin and include a <code>flag</code> query parameter. They should return <code>200</code> with the <code>image/svg+xml</code> content type, without new CSP violations. Content Studio&#8217;s document policy can keep its default <code>img-src 'self' data:</code> directive.</p>
 <div class="paragraph">
+<p>Check the image response&#8217;s <code>Cache-Control</code> header, then reopen the dropdown with the developer tools' <strong>Disable cache</strong> option turned off. The browser can reuse the flags from memory or disk cache.</p>
+</div>
+<div class="paragraph">
 <p>The proxy needs no CSP reload. If you choose the manual configuration alternative instead, you must reload the whole Content Studio browser page after changing its policy. Reopening a dropdown does not replace the CSP attached to an existing document.</p>
 </div>
 </li>
@@ -724,7 +731,7 @@ export function GET(request: Request): Response {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 14:18:05 UTC
+Last updated 2026-12-08 14:26:01 UTC
 </div>
 </div>
 </body>
