@@ -1,0 +1,73 @@
+= Demo
+include::.variables.adoc[]
+:imagesdir: images
+
+Run the finished custom selector application without following the chapters. The {source-repo}[tutorial repository] includes the country selector, flag icons, caching, and GraphQL extension, plus startup fixtures that create the sample project and John Doe.
+
+== Before you start
+
+Install the {cli-docs}/stable/install[Enonic CLI] and check the <<index#prerequisites,tutorial prerequisites>>. You'll need internet access to download the app and fetch countries, flags, and cities.
+
+The demo uses its own sandbox and source folder. Starting it stops any other CLI-managed sandbox using the default ports. The demo keeps the tutorial's application ID and content project identifier, so the same GraphQL queries work in either sandbox.
+
+== Task: Run the demo
+
+The Essentials sandbox template supplies Content Studio and Guillotine. The completed app supplies the content type and sample content.
+
+. *Create the sandbox* - Run:
++
+[source,shell,subs="attributes+"]
+----
+enonic sandbox create {demo-sandbox-name} -t essentials
+----
++
+Accept starting the sandbox when prompted. The CLI selects the latest available XP release.
+
+. *Get the application* - In a new terminal, from your shared source workspace, such as `enonic-tutorials`, run:
++
+[source,shell,subs="attributes+"]
+----
+enonic project create {app-name} -r tutorial-customselector -s {demo-sandbox-name} -d {demo-app-dir}
+----
+
+. *Enter the application folder* - Run:
++
+[source,shell,subs="attributes+"]
+----
+cd {demo-app-dir}
+----
+
+. *Start development mode* - Run:
++
+[source,shell]
+----
+enonic dev
+----
++
+Wait for the build and deployment to finish. Leave this terminal running to automatically build and deploy any source changes. Press `Ctrl+C` to stop the watcher.
+
+. *Open the sample content* - Visit your sandbox: {xp-url}[{xp-url},window=_blank]. Use *Log In as Guest*, open Content Studio, and select the *{project-title}* project. Open *John Doe* and confirm that Country shows Norway with its flag.
++
+image::country-selected-flag-xp8.png[John Doe in Content Studio with Norway and its flag selected,width=800]
+
+== Task: Try the selector
+
+The selector fetches its options from CountriesNow and serves the flag images through the application.
+
+. *Search for a country* - Clear the selected country and enter `nor`. Matching countries should appear with flag icons.
++
+image::country-selector-flags-xp8.png[Country dropdown showing matching countries with flag icons,width=800]
+
+. *Verify the saved selection* - Select Norway, save, and reopen John Doe. Confirm that Norway remains selected.
+
+To try the included GraphQL extension, open *Query Playground* from Content Studio's left navigation, select *Draft*, and run the <<graphql-extension#query-country-details,country details query>>. No schema changes are needed in the demo.
+
+== How the sample content is created
+
+On startup, `main.ts` creates the Public `{project-id}` project, assigns the application, and adds `/john-doe` from the fixture in `src/main/resources/fixtures/`. John Doe stays in the draft branch, ready for editing and the tutorial's GraphQL queries.
+
+Restarting or redeploying preserves existing content and project settings. A missing `/john-doe` is recreated. If a project with the same identifier exists without this app assigned, startup leaves it untouched and logs a warning; assign the app and restart it to load the sample.
+
+The walkthrough builds the same features from a TypeScript starter and creates the project and content manually. It does not require the demo's startup fixtures.
+
+To build it yourself, start with <<setup#,setting up Enonic>>.

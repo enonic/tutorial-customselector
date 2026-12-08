@@ -1,6 +1,8 @@
 :tutorial-slug: customselector
 :sandbox-name: tutorial_{tutorial-slug}
 :app-dir: tutorial-{tutorial-slug}-enonic
+:demo-sandbox-name: demo_{tutorial-slug}
+:demo-app-dir: demo-{tutorial-slug}-enonic
 :app-name: com.example.tutorial.{tutorial-slug}
 :app-name-query: com_example_tutorial_customselector
 :app-title: Custom selector tutorial

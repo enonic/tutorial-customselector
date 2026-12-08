@@ -12,8 +12,11 @@ numbered chapters:
 4. [Adding icons](docs/adding-icons.adoc)
 5. [GraphQL extension](docs/graphql-extension.adoc)
 
+To try the finished application first, follow the [Demo](docs/demo.adoc).
+
 The walkthrough starts from the current TypeScript starter; this repository holds
-the completed application, including the optional caching optimization. The main
+the completed application, including the optional caching optimization and startup
+fixtures that create the sample project and content automatically. The main
 walkthrough works without caching, and the GraphQL chapter supports either path.
 The application upgrade, chapter rewrite, browser
 walkthrough, and local publishing checks are complete.
@@ -46,16 +49,26 @@ Leave it running to automatically build and deploy your edits. Restart developme
 mode after changing Enonic libraries. Its XP dependency baseline is recorded
 separately in `gradle.properties`.
 
-For a full verification build, including TypeScript checks and 15 behavior tests,
+For a full verification build, including TypeScript checks and 19 behavior tests,
 run this from a second terminal in the application folder:
 
 ```sh
 enonic project build
 ```
 
-Open [Content Studio](http://localhost:8080/admin/com.enonic.app.contentstudio/main).
-Assign **Custom selector tutorial** to a content project or site, then create a
-**Person** and select a country. The saved country name is the selector's ID.
+Open [Content Studio](http://localhost:8080/admin/com.enonic.app.contentstudio/main),
+select the **Custom selector tutorial** project, and open **John Doe**. Norway is
+already selected. The saved country name is the selector's ID.
+
+On startup, `main.ts` creates the Public `customselector` project with this app
+assigned and loads the John Doe fixture into its draft branch. Existing project
+settings and content are preserved on restart or redeploy. A missing `/john-doe`
+is recreated; the fixture is not published automatically. If a project with the
+same identifier exists without this application assigned, initialization skips it
+and logs a warning. Assign the app yourself and restart it to load the fixture.
+
+The step-by-step tutorial starts from a separate starter application and teaches
+project and content creation manually; it does not require these startup fixtures.
 
 Press `Ctrl+C` to stop the watcher, then stop the sandbox with `enonic sandbox stop`.
 Resume from this checkout with `enonic dev`. Only one CLI-managed sandbox can run
@@ -79,12 +92,18 @@ Norway and 1,275 cities, including Oslo, without GraphQL errors. The API supplie
 222 countries at verification time; these external lists can change.
 
 The chapter builds passed the starter's type checks, lint, and four tests. The
-completed repository also passes the full application build, including all 15
+completed repository also passes the full application build, including all 19
 behavior tests.
 
 The TypeScript flag proxy was verified in Content Studio with its default CSP.
 The saved Norway selection and all four `nor` search results loaded SVG images
 through the sandbox origin, with successful responses and no CSP violations.
+
+A fresh Essentials sandbox also verified startup fixtures: installing the app
+created the project and John Doe, GraphQL returned the sample data, and Content
+Studio opened the Person form with Norway and its flag. Redeployment preserved
+the content's ID and data. Tests also cover edited content, existing project
+settings, missing sample content, and a project without this app assigned.
 
 ## Publishing verification
 

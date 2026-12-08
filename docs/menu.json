@@ -23,6 +23,10 @@
     {
       "title": "5 - GraphQL extension",
       "document": "graphql-extension"
+    },
+    {
+      "title": "Demo",
+      "document": "demo"
     }
   ]
 }

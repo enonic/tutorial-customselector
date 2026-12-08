@@ -5,6 +5,8 @@ plugins {
 
 dependencies {
     include xplibs.content
+    include xplibs.context
+    include xplibs.project
     include xplibs.portal
     include libs.thymeleaf
     include libs.http.client

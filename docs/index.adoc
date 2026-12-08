@@ -15,6 +15,8 @@ image::country-selector-flags-xp8.png["Country custom selector with nor entered 
 * Country flag icons served through the extension, using Content Studio's default CSP.
 * A computed `countryDetails` field in Guillotine, Enonic's GraphQL API, that returns the selected country and a list of cities fetched on demand.
 
+If you want to try the finished application first, <<demo#,run the demo>>. It creates the sample project and content for you.
+
 [#prerequisites]
 == Prerequisites
 

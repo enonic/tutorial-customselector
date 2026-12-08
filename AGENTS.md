@@ -20,6 +20,10 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Serve flag images through the TypeScript admin extension using the HTTP Client
   library. Keep Content Studio's default CSP; describe manual CSP configuration
   as an alternative requiring setup on each installation.
+- The completed app seeds the Public `customselector` project and draft John Doe
+  from `main.ts`. Preserve existing content and project settings on startup; skip
+  a conflicting project without this app assigned. Keep fixture setup out of the
+  step-by-step tutorial, which teaches manual project and content creation.
 - Refer to extension code as an implementation or a JavaScript/TypeScript module.
 - Teach fetching, search, pagination, and verification before an optional caching
   optimization in the external-data chapter. Both paths must support the GraphQL
@@ -43,6 +47,9 @@ who know basic Enonic application and content-modeling concepts. Use the shared
   tutorial's working result. Use a current Content Studio screenshot for the selector.
 - The agreed tutorial sequence is Introduction, 1 - Enonic setup, 2 - Custom selector,
   3 - External data, 4 - Adding icons, and 5 - GraphQL extension. GraphQL is a regular numbered chapter.
+- Keep Demo unnumbered after the chapters. Use `demo_customselector` and
+  `demo-customselector-enonic` to isolate it from the walkthrough, retaining the
+  same application ID and content project identifier in the separate sandbox.
 - Start each chapter with one introductory paragraph, then use a heading to
   introduce technical context or the first task.
 - Publish only `stable` from `master`, marked as latest in `docs/versions.json`.

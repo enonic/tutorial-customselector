@@ -89,6 +89,7 @@ The creation callback adds `countryDetails` to the generated Person data type. T
 +
 If the field is missing, check that *{app-title}* is assigned to the content project and that the application deployed successfully.
 
+[#query-country-details]
 == Task: Query country details
 
 The resolver runs when a query requests `countryDetails`. Queries that only request the stored country do not fetch cities.
