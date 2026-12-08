@@ -723,7 +723,7 @@ export function GET(request: Request): Response {
 <h2 id="caching"><a class="link" href="#caching">Task: Optimize fetching with caching (optional)</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Your selector now works without caching. Each search, page request, and saved-selection lookup fetches the country list again. Caching can reduce these external requests and the time spent waiting for them. You can skip this task and continue to <a href="graphql-extension.ahtml">the GraphQL chapter</a>; both versions of the shared module support it.</p>
+<p>Your selector now works without caching. Each search, page request, and saved-selection lookup fetches the country list again. Caching can reduce these external requests and the time spent waiting for them. You can skip this task and continue to <a href="country-flags.ahtml">the country flags chapter</a>; both versions of the shared module support it.</p>
 </div>
 <div class="paragraph">
 <p>This optimization keeps successful responses in memory for one hour. Changes at CountriesNow can remain invisible until the cached entry expires and a later request fetches fresh data. Refreshing Content Studio does not clear this server-side cache. There is no automatic notification when the external data changes, so choose an expiration time that suits your freshness requirements.</p>
@@ -857,14 +857,14 @@ export function fetchCityList(country: string): string[] {
 <p>Your selector now loads external data, supports search and pagination, and resolves saved selections independently of the current results page. If you completed the optional optimization, it also reuses cached responses to reduce external requests.</p>
 </div>
 <div class="paragraph">
-<p>Next, <a href="graphql-extension.ahtml">extend GraphQL to return cities for the selected country</a>.</p>
+<p>Next, <a href="country-flags.ahtml">add country flags and contribute to Content Studio’s CSP</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 12:49:34 UTC
+Last updated 2026-12-08 13:12:13 UTC
 </div>
 </div>
 </body>

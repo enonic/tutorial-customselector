@@ -456,9 +456,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/country-selector-dropdown-xp8.png" alt="Country custom selector with nor entered and an open dropdown showing matching countries, including Norway" width="800">
+<img src="images/country-selector-flags-xp8.png" alt="Country custom selector with nor entered and an open dropdown showing matching countries, including Norway" width="800">
 </div>
-<div class="title">Figure 1. Country is a CustomSelector field. Searching for <code>nor</code> shows matching countries, including Norway.</div>
+<div class="title">Figure 1. Country is a CustomSelector field. Searching for <code>nor</code> shows matching countries, including Norway with its flag.</div>
 </div>
 </div>
 </div>
@@ -475,6 +475,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li>
 <p>Search and pagination so editors can find and select a country, with an optional caching optimization to reduce external requests.</p>
+</li>
+<li>
+<p>Country flag icons, with a CSP contribution that allows Content Studio to load the external images.</p>
 </li>
 <li>
 <p>A computed <code>countryDetails</code> field in Guillotine, Enonic&#8217;s GraphQL API, that returns the selected country and a list of cities fetched on demand.</p>
@@ -549,7 +552,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 12:49:34 UTC
+Last updated 2026-12-08 13:12:13 UTC
 </div>
 </div>
 </body>
