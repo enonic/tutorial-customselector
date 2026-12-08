@@ -477,18 +477,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Create the sandbox</strong> - Run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox create demo_customselector -t essentials</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Accept starting the sandbox when prompted. The CLI selects the latest available XP release.</p>
-</div>
-</li>
-<li>
-<p><strong>Clone the repository</strong> - In a new terminal, from your shared source workspace, such as <code>enonic-tutorials</code>, run:</p>
+<p><strong>Clone the repository</strong> - From your shared source workspace, such as <code>enonic-tutorials</code>, run:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-shell" data-lang="shell">git clone https://github.com/enonic/tutorial-customselector.git demo-customselector-enonic</code></pre>
@@ -504,14 +493,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p><strong>Link the demo sandbox</strong> - From the application folder, run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project sandbox demo_customselector</code></pre>
-</div>
-</div>
-</li>
-<li>
 <p><strong>Build and deploy the application</strong> - Run:</p>
 <div class="listingblock">
 <div class="content">
@@ -519,7 +500,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="paragraph">
-<p>The CLI builds the application and deploys it to the linked demo sandbox. Wait for deployment to finish before opening Content Studio.</p>
+<p>When prompted for a sandbox, create one named <code>{demo-sandbox-name}</code>, choose the latest stable XP release, and select the <strong>Essentials</strong> template. If this demo sandbox already exists, select it instead. The CLI links the sandbox, builds the application, and deploys it. Accept starting the sandbox when prompted, and wait for XP to finish starting before opening Content Studio.</p>
 </div>
 </li>
 <li>
@@ -580,7 +561,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:35:13 UTC
+Last updated 2026-12-08 16:48:56 UTC
 </div>
 </div>
 </body>
