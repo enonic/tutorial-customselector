@@ -445,6 +445,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#before_you_start">Before you start</a></li>
 <li><a href="#task_run_the_demo">Task: Run the demo</a></li>
 <li><a href="#task_try_the_selector">Task: Try the selector</a></li>
+<li><a href="#task_query_country_details">Task: Query country details</a></li>
 <li><a href="#how_the_sample_content_is_created">How the sample content is created</a></li>
 </ul>
 </div>
@@ -536,8 +537,50 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ol>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="task_query_country_details"><a class="link" href="#task_query_country_details">Task: Query country details</a></h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p>To try the included GraphQL extension, open <strong>Query Playground</strong> from Content Studio&#8217;s left navigation, select <strong>Draft</strong>, and run the <a href="graphql-extension.ahtml#query-country-details">country details query</a>. No schema changes are needed in the demo.</p>
+<p>The demo includes a GraphQL extension that returns cities for the selected country.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Open Query Playground</strong> - From Content Studio&#8217;s left navigation, open <strong>Query Playground</strong>. Keep the <strong>Custom selector tutorial</strong> project selected and choose <strong>Draft</strong> above the query editor.</p>
+</li>
+<li>
+<p><strong>Run the query</strong> - Paste this query into the editor and execute it:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-graphql" data-lang="graphql">{
+  guillotine(project: "customselector", branch: "draft") {
+    get(key: "/john-doe") {
+      ... on com_example_tutorial_customselector_Person {
+        data {
+          firstName
+          lastName
+          country
+          countryDetails {
+            country
+            cities
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Verify the result</strong> - Confirm that John Doe&#8217;s <code>country</code> is <code>"Norway"</code> and <code>countryDetails</code> contains Norway and a <code>cities</code> array. The city list comes from CountriesNow and can change.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The <a href="graphql-extension.ahtml">GraphQL extension chapter</a> explains how the computed field works.</p>
 </div>
 </div>
 </div>
@@ -561,7 +604,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:48:56 UTC
+Last updated 2026-12-08 16:57:41 UTC
 </div>
 </div>
 </body>
