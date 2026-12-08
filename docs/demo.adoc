@@ -51,7 +51,38 @@ image::country-selector-flags-xp8.png[Country dropdown showing matching countrie
 
 . *Verify the saved selection* - Select Norway, save, and reopen John Doe. Confirm that Norway remains selected.
 
-To try the included GraphQL extension, open *Query Playground* from Content Studio's left navigation, select *Draft*, and run the <<graphql-extension#query-country-details,country details query>>. No schema changes are needed in the demo.
+== Task: Query country details
+
+The demo includes a GraphQL extension that returns cities for the selected country.
+
+. *Open Query Playground* - From Content Studio's left navigation, open *Query Playground*. Keep the *{project-title}* project selected and choose *Draft* above the query editor.
+
+. *Run the query* - Paste this query into the editor and execute it:
++
+[source,graphql,subs="attributes+"]
+----
+{
+  guillotine(project: "{project-id}", branch: "draft") {
+    get(key: "/john-doe") {
+      ... on {app-name-query}_Person {
+        data {
+          firstName
+          lastName
+          country
+          countryDetails {
+            country
+            cities
+          }
+        }
+      }
+    }
+  }
+}
+----
+
+. *Verify the result* - Confirm that John Doe's `country` is `"Norway"` and `countryDetails` contains Norway and a `cities` array. The city list comes from CountriesNow and can change.
+
+The <<graphql-extension#,GraphQL extension chapter>> explains how the computed field works.
 
 == How the sample content is created
 
