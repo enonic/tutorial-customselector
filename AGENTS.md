@@ -50,8 +50,10 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Keep Demo unnumbered after the chapters. Use `demo_customselector` and
   `demo-customselector-enonic` to isolate it from the walkthrough, retaining the
   same application ID and content project identifier in the separate sandbox.
-  Clone this repository, link the demo sandbox, and use `enonic project deploy`
-  for a single build and deployment. Do not use `enonic dev` in the demo.
+  Clone this repository and use `enonic project deploy` for a single build and
+  deployment. Let its prompts create/select and link the demo sandbox with the
+  Essentials template; do not add separate sandbox creation/link commands or
+  use `enonic dev` in the demo.
 - Start each chapter with one introductory paragraph, then use a heading to
   introduce technical context or the first task.
 - Publish only `stable` from `master`, marked as latest in `docs/versions.json`.

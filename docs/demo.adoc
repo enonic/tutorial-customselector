@@ -14,16 +14,7 @@ The demo uses its own sandbox and source folder. Starting it stops any other CLI
 
 The Essentials sandbox template supplies Content Studio and Guillotine. The completed app supplies the content type and sample content.
 
-. *Create the sandbox* - Run:
-+
-[source,shell,subs="attributes+"]
-----
-enonic sandbox create {demo-sandbox-name} -t essentials
-----
-+
-Accept starting the sandbox when prompted. The CLI selects the latest available XP release.
-
-. *Clone the repository* - In a new terminal, from your shared source workspace, such as `enonic-tutorials`, run:
+. *Clone the repository* - From your shared source workspace, such as `enonic-tutorials`, run:
 +
 [source,shell,subs="attributes+"]
 ----
@@ -37,13 +28,6 @@ git clone {source-repo}.git {demo-app-dir}
 cd {demo-app-dir}
 ----
 
-. *Link the demo sandbox* - From the application folder, run:
-+
-[source,shell,subs="attributes+"]
-----
-enonic project sandbox {demo-sandbox-name}
-----
-
 . *Build and deploy the application* - Run:
 +
 [source,shell]
@@ -51,7 +35,7 @@ enonic project sandbox {demo-sandbox-name}
 enonic project deploy
 ----
 +
-The CLI builds the application and deploys it to the linked demo sandbox. Wait for deployment to finish before opening Content Studio.
+When prompted for a sandbox, create one named `+{demo-sandbox-name}+`, choose the latest stable XP release, and select the *Essentials* template. If this demo sandbox already exists, select it instead. The CLI links the sandbox, builds the application, and deploys it. Accept starting the sandbox when prompted, and wait for XP to finish starting before opening Content Studio.
 
 . *Open the sample content* - Visit your sandbox: {xp-url}[{xp-url},window=_blank]. Use *Log In As Guest*, open Content Studio, and select the *{project-title}* project. Open *John Doe* and confirm that Country shows Norway with its flag.
 +
