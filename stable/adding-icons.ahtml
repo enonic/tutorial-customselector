@@ -495,25 +495,16 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <pre class="highlight"><code class="language-typescript" data-lang="typescript">import type {Response} from '@enonic-types/core';
 import {request} from '/lib/http-client';
+import {fetchData} from '/lib/countries';
 
 export function flagUrls(): Record&lt;string, string&gt; {
     const flags: Record&lt;string, string&gt; = Object.create(null);
     try {
-        const response = request({
-            url: 'https://countriesnow.space/api/v0.1/countries/flag/images',
-            method: 'GET', connectionTimeout: 5000, readTimeout: 10000,
-        });
-        if (response.status !== 200 || typeof response.body !== 'string') {
-            throw new Error('Flag request failed');
-        }
-        const body = JSON.parse(response.body);
-        if (body.error !== false || !Array.isArray(body.data)) {
-            throw new Error('Invalid flag response');
-        }
-        body.data.forEach((item: {name?: string; flag?: string}) =&gt; {
-            if (item &amp;&amp; typeof item.name === 'string' &amp;&amp; typeof item.flag === 'string' &amp;&amp;
-                item.flag.indexOf('https://upload.wikimedia.org/') === 0) {
-                flags[item.name] = item.flag;
+        fetchData('/flag/images').forEach(item =&gt; {
+            const {name, flag} = (item || {}) as {name?: unknown; flag?: unknown};
+            if (typeof name === 'string' &amp;&amp; typeof flag === 'string' &amp;&amp;
+                flag.indexOf('https://upload.wikimedia.org/') === 0) {
+                flags[name] = flag;
             }
         });
     } catch (error) {
@@ -556,16 +547,26 @@ export function flagResponse(country: string): Response {
 </div>
 </div>
 <div class="paragraph">
-<p>This module runs server-side in XP. <code>flagUrls</code> fetches the flag list, keeps only Wikimedia URLs, and returns an empty map if the lookup fails. <code>flagResponse</code> resolves a country name to one of those URLs and serves its SVG image. The image request identifies the application with a <code>User-Agent</code> and rejects redirects and unexpected content types. Callers supply a country name, never an arbitrary upstream URL.</p>
+<p>This module runs server-side in XP:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>flagUrls</code> reuses <code>fetchData</code> from the shared module to load the flag list. It keeps only Wikimedia URLs and returns an empty map if the lookup fails.</p>
+</li>
+<li>
+<p><code>flagResponse</code> resolves a country name to one of those URLs and serves its SVG image. Callers supply a country name, never an arbitrary upstream URL, and redirects and other content types are rejected.</p>
+</li>
+<li>
+<p>Successful images are cached by the browser for one year, so each flag is normally fetched once. Error responses use <code>no-store</code>, so a failed lookup is retried on the next request.</p>
+</li>
+<li>
+<p><code>nosniff</code> and the attachment header keep the SVG from being opened as a page; it still displays as an image in the selector.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
-<p>The response declares the SVG content type and disables MIME sniffing. The attachment header makes opening the image URL directly download the file; it can still be displayed as an image in the selector.</p>
-</div>
-<div class="paragraph">
-<p>Successful images use <code>Cache-Control: private, max-age=31536000</code>, allowing the browser to reuse them for one year. Flags rarely change, so repeated displays can avoid both the proxy request and its upstream fetches. Error responses use <code>no-store</code>, so a failed lookup does not leave a cached failure. The URLs are not versioned, so the response does not claim to be <code>immutable</code>. To force a changed flag to load before expiry, clear the browser cache or change its image URL.</p>
-</div>
-<div class="paragraph">
-<p>Browser caching applies to the images. Each selector lookup still fetches the flag list, and each uncached image request fetches both the list and its image. The <a href="external-data.ahtml#caching">optional server-side caching technique</a> can also be applied to flag lookups if needed.</p>
+<p>Each selector lookup still fetches the flag list, and each uncached image request fetches both the list and its image. The <a href="external-data.ahtml#caching">optional server-side caching technique</a> can also be applied to flag lookups if needed.</p>
 </div>
 </li>
 <li>
@@ -687,7 +688,7 @@ export function GET(request: Request): Response {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:57:41 UTC
+Last updated 2026-12-09 10:38:20 UTC
 </div>
 </div>
 </body>

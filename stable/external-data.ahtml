@@ -575,7 +575,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 
 const API_URL = 'https://countriesnow.space/api/v0.1/countries';
 
-function fetchData(path: string, queryParams?: Record&lt;string, string&gt;): unknown[] {
+export function fetchData(path: string, queryParams?: Record&lt;string, string&gt;): unknown[] {
     const response = request({
         url: API_URL + path,
         method: 'GET',
@@ -618,10 +618,10 @@ export function fetchCityList(country: string): string[] {
 </div>
 </div>
 <div class="paragraph">
-<p><code>fetchData</code> checks the HTTP status and response structure before returning data. The connection and read timeouts keep a failed request from waiting indefinitely.</p>
+<p><code>fetchData</code> checks the HTTP status and response structure before returning data; it is exported so later chapters can reuse it. The connection and read timeouts keep a failed request from waiting indefinitely.</p>
 </div>
 <div class="paragraph">
-<p><code>fetchCountryList</code> fetches and validates country names. <code>fetchCityList</code> fetches and validates cities for a country; you&#8217;ll use it in the next chapter. Each call makes an HTTP request, and failed requests throw an error.</p>
+<p><code>fetchCountryList</code> fetches and validates country names. <code>fetchCityList</code> fetches and validates cities for a country; you&#8217;ll use it in <a href="graphql-extension.ahtml">the GraphQL extension chapter</a>. Each call makes an HTTP request, and failed requests throw an error.</p>
 </div>
 </li>
 <li>
@@ -745,15 +745,10 @@ export function GET(request: Request): Response {
 </div>
 </li>
 <li>
-<p><strong>Declare the cache functions</strong> - Create <code>src/main/resources/types/cache.d.ts</code>:</p>
+<p><strong>Install Cache types</strong> - From the application folder, run:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-typescript" data-lang="typescript">// lib-cache ships its runtime separately from TypeScript declarations.
-export interface Cache&lt;T&gt; {
-    get(key: string, fetcher: () =&gt; T): T;
-}
-
-export declare function newCache&lt;T&gt;(params: {size: number; expire: number}): Cache&lt;T&gt;;</code></pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">npm install --save-dev @enonic-types/lib-cache</code></pre>
 </div>
 </div>
 </li>
@@ -761,7 +756,7 @@ export declare function newCache&lt;T&gt;(params: {size: number; expire: number}
 <p><strong>Map the cache types</strong> - Add this entry to <code>compilerOptions.paths</code> in <code>src/main/resources/tsconfig.json</code>, keeping the HTTP Client and other mappings:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-json" data-lang="json">"/lib/cache": ["./types/cache.d.ts"]</code></pre>
+<pre class="highlight"><code class="language-json" data-lang="json">"/lib/cache": ["../../../node_modules/@enonic-types/lib-cache"]</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -776,11 +771,11 @@ export declare function newCache&lt;T&gt;(params: {size: number; expire: number}
 import {newCache} from '/lib/cache';
 
 const API_URL = 'https://countriesnow.space/api/v0.1/countries';
-const countriesCache = newCache&lt;string[]&gt;({size: 1, expire: 3600});
-const citiesCache = newCache&lt;string[]&gt;({size: 250, expire: 3600});
+const countriesCache = newCache({size: 1, expire: 3600});
+const citiesCache = newCache({size: 250, expire: 3600});
 
 // Validate external responses before putting them in the cache.
-function fetchData(path: string, queryParams?: Record&lt;string, string&gt;): unknown[] {
+export function fetchData(path: string, queryParams?: Record&lt;string, string&gt;): unknown[] {
     const response = request({
         url: API_URL + path,
         method: 'GET',
@@ -864,7 +859,7 @@ export function fetchCityList(country: string): string[] {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:57:41 UTC
+Last updated 2026-12-09 10:38:20 UTC
 </div>
 </div>
 </body>

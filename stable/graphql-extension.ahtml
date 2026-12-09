@@ -454,7 +454,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Add a computed GraphQL field that returns cities for the Person&#8217;s selected country. You&#8217;ll use the shared API module and saved Person from <a href="external-data.ahtml">the external data chapter</a>.</p>
+<p>Add a computed GraphQL field that returns cities for the Person&#8217;s selected country. You&#8217;ll use the saved Person from <a href="custom-selector.ahtml">the custom selector chapter</a> and the shared API module from <a href="external-data.ahtml">the external data chapter</a>.</p>
 </div>
 </div>
 </div>
@@ -490,7 +490,7 @@ Guillotine must be installed and started, as described in <a href="setup.ahtml">
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Open Query Playground</strong> - In Content Studio, select the <strong>Custom selector tutorial</strong> project and open <strong>Query Playground</strong> from the left navigation. Select <strong>Draft</strong> above the query editor.</p>
+<p><strong>Open Query Playground</strong> - In Content Studio, select the <strong>Custom selector</strong> project and open <strong>Query Playground</strong> from the left navigation. Select <strong>Draft</strong> above the query editor.</p>
 </li>
 <li>
 <p><strong>Run the query</strong> - Replace the editor&#8217;s existing query with the following, then click <strong>Execute query</strong>:</p>
@@ -682,7 +682,7 @@ export function extensions(graphQL: GraphQL): Extensions {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:57:41 UTC
+Last updated 2026-12-09 10:38:20 UTC
 </div>
 </div>
 </body>

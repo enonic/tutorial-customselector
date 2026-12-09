@@ -519,7 +519,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p><strong>Visit your sandbox</strong>: <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>.</p>
+<p><strong>Visit your sandbox</strong> - Open <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>.</p>
 </li>
 <li>
 <p><strong>Verify the applications</strong> - On the sandbox welcome page, confirm that Content Studio and Guillotine are listed.</p>
@@ -599,7 +599,17 @@ form: []</code></pre>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Press <code>Ctrl+C</code> to stop the watcher. Run <code>enonic dev</code> again from the application folder to resume.
+<div class="paragraph">
+<p>To take a break, press <code>Ctrl+C</code> to stop the watcher, then stop the sandbox:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox stop</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Run <code>enonic dev</code> again from the application folder to resume. It starts the linked sandbox if needed. Only one CLI-managed sandbox can run at a time, so also do this before switching to another tutorial.</p>
+</div>
 </td>
 </tr>
 </table>
@@ -629,7 +639,7 @@ Press <code>Ctrl+C</code> to stop the watcher. Run <code>enonic dev</code> again
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:57:41 UTC
+Last updated 2026-12-09 10:38:20 UTC
 </div>
 </div>
 </body>

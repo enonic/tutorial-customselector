@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="application-name" content="com.example.tutorial.customselector">
-<title>Demo</title>
+<title>Running the demo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -438,7 +438,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="article toc2 toc-right">
 <div id="header">
-<h1>Demo</h1>
+<h1>Running the demo</h1>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
@@ -446,6 +446,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#task_run_the_demo">Task: Run the demo</a></li>
 <li><a href="#task_try_the_selector">Task: Try the selector</a></li>
 <li><a href="#task_query_country_details">Task: Query country details</a></li>
+<li><a href="#task_stop_the_demo">Task: Stop the demo</a></li>
 <li><a href="#how_the_sample_content_is_created">How the sample content is created</a></li>
 </ul>
 </div>
@@ -505,7 +506,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p><strong>Open the sample content</strong> - Visit your sandbox: <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>. Use <strong>Log In As Guest</strong>, open Content Studio, and select the <strong>Custom selector tutorial</strong> project. Open <strong>John Doe</strong> and confirm that Country shows Norway with its flag.</p>
+<p><strong>Open the sample content</strong> - Visit your sandbox: <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>. Use <strong>Log In As Guest</strong>, open Content Studio, and select the <strong>Custom selector</strong> project. Open <strong>John Doe</strong> and confirm that Country shows Norway with its flag.</p>
 <div class="imageblock">
 <div class="content">
 <img src="images/country-selected-flag-xp8.png" alt="John Doe in Content Studio with Norway and its flag selected" width="800">
@@ -548,7 +549,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Open Query Playground</strong> - From Content Studio&#8217;s left navigation, open <strong>Query Playground</strong>. Keep the <strong>Custom selector tutorial</strong> project selected and choose <strong>Draft</strong> above the query editor.</p>
+<p><strong>Open Query Playground</strong> - From Content Studio&#8217;s left navigation, open <strong>Query Playground</strong>. Keep the <strong>Custom selector</strong> project selected and choose <strong>Draft</strong> above the query editor.</p>
 </li>
 <li>
 <p><strong>Run the query</strong> - Paste this query into the editor and execute it:</p>
@@ -585,6 +586,29 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
+<h2 id="task_stop_the_demo"><a class="link" href="#task_stop_the_demo">Task: Stop the demo</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Only one CLI-managed sandbox can run at a time. Stop the demo before returning to the walkthrough or another tutorial.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Stop the sandbox</strong> - Run:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox stop</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Resume other work</strong> - To continue the walkthrough, run <code>enonic dev</code> from its application folder; this starts the walkthrough&#8217;s own sandbox. To return to the demo later, run <code>enonic project deploy</code> from the demo folder again.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="how_the_sample_content_is_created"><a class="link" href="#how_the_sample_content_is_created">How the sample content is created</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -604,7 +628,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-08 16:57:41 UTC
+Last updated 2026-12-09 10:38:20 UTC
 </div>
 </div>
 </body>
