@@ -3,9 +3,9 @@ include::.variables.adoc[]
 
 Create an isolated XP sandbox and deploy a TypeScript application. This gives you the environment you'll use throughout the tutorial. Before starting, check the <<index#prerequisites,prerequisites>>.
 
-== Task: Check your tools
+== Task: Install the CLI
 
-The Enonic CLI manages sandboxes and builds and deploys applications. You'll use npm to install TypeScript type packages.
+The Enonic CLI manages sandboxes and builds and deploys applications.
 
 . *Install the CLI* - Follow the {cli-docs}/stable/install[installation instructions] for your operating system.
 
@@ -15,22 +15,8 @@ The Enonic CLI manages sandboxes and builds and deploys applications. You'll use
 ----
 enonic -v
 ----
-
-. *Check Node.js* - Run:
 +
-[source,shell]
-----
-node --version
-----
-
-. *Check npm* - Run:
-+
-[source,shell]
-----
-npm --version
-----
-+
-Each command should print a version. Use the current CLI and Node.js LTS. The <<index#tested-versions,tested versions>> list the release lines used to verify the tutorial.
+The command should print the installed version. The <<index#tested-versions,tested versions>> list the release lines used to verify the tutorial.
 
 == Task: Start a sandbox
 
@@ -77,15 +63,6 @@ include::../src/main/resources/enonic.yaml[]
 ----
 +
 The application ID is set by the project creation command. The title is what editors see in Enonic.
-
-. *Check the CMS descriptor* - Ensure that `{app-root}/cms/cms.yaml` contains:
-+
-[source,yaml]
-----
-include::../src/main/resources/cms/cms.yaml[]
-----
-+
-This descriptor makes the application available for assignment to a content project.
 
 . *Start development mode* - Run:
 +

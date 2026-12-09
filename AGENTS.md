@@ -67,9 +67,8 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Publish only `stable` from `master`, marked as latest in `docs/versions.json`.
   The portal destination is a new `doc` entry; do not add the old `guide` as a
   legacy version.
-- Work is split into application upgrade, tutorial rewrite, and final walkthrough /
-  publishing validation. All three phases have been verified locally. Publishing
-  the changes remains a separate repository action.
+- The rewritten XP 8 tutorial is published from `master`. Verify changes with a
+  full build and, for runtime behavior, a sandbox deployment before pushing.
 
 Run `enonic project build -f` for compilation, type checking, and behavior tests.
 Jest tests mock XP libraries; runtime verification additionally requires an XP sandbox,

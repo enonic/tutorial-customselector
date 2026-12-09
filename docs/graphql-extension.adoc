@@ -13,8 +13,6 @@ The <<external-data#caching,caching optimization>> is optional. This chapter wor
 
 First, verify that Guillotine can read your saved Person from the draft branch.
 
-NOTE: Guillotine must be installed and started, as described in <<setup#,Enonic setup>>.
-
 . *Open Query Playground* - In Content Studio, select the *{project-title}* project and open *Query Playground* from the left navigation. Select *Draft* above the query editor.
 
 . *Run the query* - Replace the editor's existing query with the following, then click *Execute query*:

@@ -52,13 +52,11 @@ A request with `flag=Norway` returns the image. Other requests return selector r
 
 The browser now loads images through the extension while country values stay unchanged.
 
-. *Search for countries* - Open your browser's developer tools and select the Network panel. Leave *Disable cache* unchecked. Reopen John Doe, clear the selected country, and search for `nor`. Confirm that flags appear beside the matching country names.
+. *Search for countries* - Open your browser's developer tools and select the Network panel. Reopen John Doe, clear the selected country, and search for `nor`. Confirm that flags appear beside the matching country names.
 +
 image::country-selector-flags-xp8.png[Country dropdown showing matching countries with flag icons,width=800]
 
-. *Inspect image requests* - In the Network panel, confirm that flag requests use your sandbox's origin and include a `flag` query parameter. They should return `200` with the `image/svg+xml` content type; some may already be served from the browser cache. Check the Console for image-loading errors.
-+
-Check that the image response's `Cache-Control` header contains `private, max-age=31536000`, then reopen the dropdown. The browser can reuse the flags from memory or disk cache.
+. *Inspect image requests* - In the Network panel, confirm that the flag requests go to your sandbox's origin with a `flag` query parameter, and not to Wikimedia.
 
 . *Restore the selection* - Select Norway, save, and reopen John Doe. Confirm that both its name and flag appear. If icons are missing, check the sandbox log for `Country flags unavailable` (flag list lookup) or `Country flag unavailable` (image fetch), and inspect any failed image requests. The country remains selectable even when an image cannot be loaded.
 +
