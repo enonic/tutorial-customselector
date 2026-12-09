@@ -1,4 +1,4 @@
-= Demo
+= Running the demo
 include::.variables.adoc[]
 :imagesdir: images
 
@@ -83,6 +83,19 @@ The demo includes a GraphQL extension that returns cities for the selected count
 . *Verify the result* - Confirm that John Doe's `country` is `"Norway"` and `countryDetails` contains Norway and a `cities` array. The city list comes from CountriesNow and can change.
 
 The <<graphql-extension#,GraphQL extension chapter>> explains how the computed field works.
+
+== Task: Stop the demo
+
+Only one CLI-managed sandbox can run at a time. Stop the demo before returning to the walkthrough or another tutorial.
+
+. *Stop the sandbox* - Run:
++
+[source,shell]
+----
+enonic sandbox stop
+----
+
+. *Resume other work* - To continue the walkthrough, run `enonic dev` from its application folder; this starts the walkthrough's own sandbox. To return to the demo later, run `enonic project deploy` from the demo folder again.
 
 == How the sample content is created
 

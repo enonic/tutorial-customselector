@@ -78,10 +78,10 @@ The GraphQL queries later use this identifier.
 
 . *Verify and create* - Check that the Summary shows `{project-id}` as the identifier, Public as the access mode, and *{app-title}* under Applications.
 +
-.Expected project settings, shown in the edit wizard
-image::project-summary-xp8.png[Project summary showing the customselector identifier, Public access, and the Custom selector tutorial application,width=880]
+.Expected project settings in the Summary step
+image::project-summary-xp8.png[Project summary showing the Custom selector project with the customselector identifier, Public access, and the Custom selector tutorial application,width=880]
 +
-Select *Create Project* and confirm that Content Studio opens the new project. The screenshot shows *Update Project* because it was captured while editing an existing project.
+Select *Create Project* and confirm that Content Studio opens the new project.
 
 == Task: Save a Person
 

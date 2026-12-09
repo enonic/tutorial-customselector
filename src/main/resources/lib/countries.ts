@@ -2,11 +2,11 @@ import {request} from '/lib/http-client';
 import {newCache} from '/lib/cache';
 
 const API_URL = 'https://countriesnow.space/api/v0.1/countries';
-const countriesCache = newCache<string[]>({size: 1, expire: 3600});
-const citiesCache = newCache<string[]>({size: 250, expire: 3600});
+const countriesCache = newCache({size: 1, expire: 3600});
+const citiesCache = newCache({size: 250, expire: 3600});
 
 // Validate external responses before putting them in the cache.
-function fetchData(path: string, queryParams?: Record<string, string>): unknown[] {
+export function fetchData(path: string, queryParams?: Record<string, string>): unknown[] {
     const response = request({
         url: API_URL + path,
         method: 'GET',

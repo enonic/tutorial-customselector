@@ -1,7 +1,7 @@
 = Extending GraphQL with country details
 include::.variables.adoc[]
 
-Add a computed GraphQL field that returns cities for the Person's selected country. You'll use the shared API module and saved Person from <<external-data#,the external data chapter>>.
+Add a computed GraphQL field that returns cities for the Person's selected country. You'll use the saved Person from <<custom-selector#,the custom selector chapter>> and the shared API module from <<external-data#,the external data chapter>>.
 
 == How Guillotine exposes content
 

@@ -25,13 +25,15 @@ Keep country names as IDs so existing selections and the later GraphQL queries c
 include::../src/main/resources/lib/flags.ts[]
 ----
 +
-This module runs server-side in XP. `flagUrls` fetches the flag list, keeps only Wikimedia URLs, and returns an empty map if the lookup fails. `flagResponse` resolves a country name to one of those URLs and serves its SVG image. The image request identifies the application with a `User-Agent` and rejects redirects and unexpected content types. Callers supply a country name, never an arbitrary upstream URL.
+This module runs server-side in XP:
+
+* `flagUrls` reuses `fetchData` from the shared module to load the flag list. It keeps only Wikimedia URLs and returns an empty map if the lookup fails.
+* `flagResponse` resolves a country name to one of those URLs and serves its SVG image. Callers supply a country name, never an arbitrary upstream URL, and redirects and other content types are rejected.
+* Successful images are cached by the browser for one year, so each flag is normally fetched once. Error responses use `no-store`, so a failed lookup is retried on the next request.
+* `nosniff` and the attachment header keep the SVG from being opened as a page; it still displays as an image in the selector.
+
 +
-The response declares the SVG content type and disables MIME sniffing. The attachment header makes opening the image URL directly download the file; it can still be displayed as an image in the selector.
-+
-Successful images use `Cache-Control: private, max-age=31536000`, allowing the browser to reuse them for one year. Flags rarely change, so repeated displays can avoid both the proxy request and its upstream fetches. Error responses use `no-store`, so a failed lookup does not leave a cached failure. The URLs are not versioned, so the response does not claim to be `immutable`. To force a changed flag to load before expiry, clear the browser cache or change its image URL.
-+
-Browser caching applies to the images. Each selector lookup still fetches the flag list, and each uncached image request fetches both the list and its image. The <<external-data#caching,optional server-side caching technique>> can also be applied to flag lookups if needed.
+Each selector lookup still fetches the flag list, and each uncached image request fetches both the list and its image. The <<external-data#caching,optional server-side caching technique>> can also be applied to flag lookups if needed.
 
 . *Add local image URLs* - Replace `{app-root}/admin/extensions/countries/countries.ts` with:
 +

@@ -1,24 +1,15 @@
 import type {Response} from '@enonic-types/core';
 import {request} from '/lib/http-client';
+import {fetchData} from '/lib/countries';
 
 export function flagUrls(): Record<string, string> {
     const flags: Record<string, string> = Object.create(null);
     try {
-        const response = request({
-            url: 'https://countriesnow.space/api/v0.1/countries/flag/images',
-            method: 'GET', connectionTimeout: 5000, readTimeout: 10000,
-        });
-        if (response.status !== 200 || typeof response.body !== 'string') {
-            throw new Error('Flag request failed');
-        }
-        const body = JSON.parse(response.body);
-        if (body.error !== false || !Array.isArray(body.data)) {
-            throw new Error('Invalid flag response');
-        }
-        body.data.forEach((item: {name?: string; flag?: string}) => {
-            if (item && typeof item.name === 'string' && typeof item.flag === 'string' &&
-                item.flag.indexOf('https://upload.wikimedia.org/') === 0) {
-                flags[item.name] = item.flag;
+        fetchData('/flag/images').forEach(item => {
+            const {name, flag} = (item || {}) as {name?: unknown; flag?: unknown};
+            if (typeof name === 'string' && typeof flag === 'string' &&
+                flag.indexOf('https://upload.wikimedia.org/') === 0) {
+                flags[name] = flag;
             }
         });
     } catch (error) {

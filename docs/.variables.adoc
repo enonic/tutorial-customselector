@@ -8,7 +8,7 @@
 :app-title: Custom selector tutorial
 :app-root: src/main/resources
 :project-id: customselector
-:project-title: Custom selector tutorial
+:project-title: Custom selector
 :xp-url: http://localhost:8080
 :guillotine-docs: https://developer.enonic.com/docs/guillotine
 :cli-docs: https://developer.enonic.com/docs/enonic-cli

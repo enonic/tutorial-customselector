@@ -72,7 +72,7 @@ import {request} from '/lib/http-client';
 
 const API_URL = 'https://countriesnow.space/api/v0.1/countries';
 
-function fetchData(path: string, queryParams?: Record<string, string>): unknown[] {
+export function fetchData(path: string, queryParams?: Record<string, string>): unknown[] {
     const response = request({
         url: API_URL + path,
         method: 'GET',
@@ -114,9 +114,9 @@ export function fetchCityList(country: string): string[] {
 }
 ----
 +
-`fetchData` checks the HTTP status and response structure before returning data. The connection and read timeouts keep a failed request from waiting indefinitely.
+`fetchData` checks the HTTP status and response structure before returning data; it is exported so later chapters can reuse it. The connection and read timeouts keep a failed request from waiting indefinitely.
 +
-`fetchCountryList` fetches and validates country names. `fetchCityList` fetches and validates cities for a country; you'll use it in the next chapter. Each call makes an HTTP request, and failed requests throw an error.
+`fetchCountryList` fetches and validates country names. `fetchCityList` fetches and validates cities for a country; you'll use it in <<graphql-extension#,the GraphQL extension chapter>>. Each call makes an HTTP request, and failed requests throw an error.
 
 . *Update the implementation* - Replace `{app-root}/admin/extensions/countries/countries.ts` with:
 +
@@ -209,18 +209,18 @@ include libs.cache
 +
 Keep the version supplied by the starter in `gradle/libs.versions.toml`.
 
-. *Declare the cache functions* - Create `{app-root}/types/cache.d.ts`:
+. *Install Cache types* - From the application folder, run:
 +
-[source,typescript]
+[source,shell]
 ----
-include::../src/main/resources/types/cache.d.ts[]
+npm install --save-dev @enonic-types/lib-cache
 ----
 
 . *Map the cache types* - Add this entry to `compilerOptions.paths` in `{app-root}/tsconfig.json`, keeping the HTTP Client and other mappings:
 +
 [source,json]
 ----
-"/lib/cache": ["./types/cache.d.ts"]
+"/lib/cache": ["../../../node_modules/@enonic-types/lib-cache"]
 ----
 +
 Add commas between JSON entries as needed.

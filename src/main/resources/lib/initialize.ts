@@ -9,7 +9,7 @@ export function initialize(): void {
     run({principals: ['role:system.admin']}, () => {
         const project = getProject({id: PROJECT_ID}) || createProject({
             id: PROJECT_ID,
-            displayName: 'Custom selector tutorial',
+            displayName: 'Custom selector',
             publicRead: true,
             siteConfig: [{applicationKey: app.name}],
         });

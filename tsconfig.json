@@ -13,7 +13,7 @@
       "/lib/xp/context": ["./node_modules/@enonic-types/lib-context"],
       "/lib/xp/project": ["./node_modules/@enonic-types/lib-project"],
       "/lib/http-client": ["./node_modules/@enonic-types/lib-http-client"],
-      "/lib/cache": ["./src/main/resources/types/cache.d.ts"],
+      "/lib/cache": ["./node_modules/@enonic-types/lib-cache"],
       "/lib/*": ["./src/main/resources/lib/*"]
     }
   }

@@ -60,7 +60,7 @@ test('startup creates the public tutorial project and draft John Doe with Norway
     const app = fixtureApp();
     app.start();
     assert.deepEqual(app.state.project, {
-        id: 'customselector', displayName: 'Custom selector tutorial',
+        id: 'customselector', displayName: 'Custom selector',
         publicRead: true, siteConfig: [{applicationKey}],
     });
     assert.deepEqual(app.state.content, {
