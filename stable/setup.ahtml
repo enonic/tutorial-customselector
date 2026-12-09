@@ -442,7 +442,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#task_check_your_tools">Task: Check your tools</a></li>
+<li><a href="#task_install_the_cli">Task: Install the CLI</a></li>
 <li><a href="#task_start_a_sandbox">Task: Start a sandbox</a></li>
 <li><a href="#task_create_and_deploy_the_application">Task: Create and deploy the application</a></li>
 <li><a href="#summary">Summary</a></li>
@@ -458,10 +458,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="task_check_your_tools"><a class="link" href="#task_check_your_tools">Task: Check your tools</a></h2>
+<h2 id="task_install_the_cli"><a class="link" href="#task_install_the_cli">Task: Install the CLI</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The Enonic CLI manages sandboxes and builds and deploys applications. You&#8217;ll use npm to install TypeScript type packages.</p>
+<p>The Enonic CLI manages sandboxes and builds and deploys applications.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -475,24 +475,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <pre class="highlight"><code class="language-shell" data-lang="shell">enonic -v</code></pre>
 </div>
 </div>
-</li>
-<li>
-<p><strong>Check Node.js</strong> - Run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">node --version</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p><strong>Check npm</strong> - Run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">npm --version</code></pre>
-</div>
-</div>
 <div class="paragraph">
-<p>Each command should print a version. Use the current CLI and Node.js LTS. The <a href="index.ahtml#tested-versions">tested versions</a> list the release lines used to verify the tutorial.</p>
+<p>The command should print the installed version. The <a href="index.ahtml#tested-versions">tested versions</a> list the release lines used to verify the tutorial.</p>
 </div>
 </li>
 </ol>
@@ -571,18 +555,6 @@ vendorUrl: https://enonic.com</code></pre>
 </div>
 </li>
 <li>
-<p><strong>Check the CMS descriptor</strong> - Ensure that <code>src/main/resources/cms/cms.yaml</code> contains:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-yaml" data-lang="yaml">kind: "CMS"
-form: [ ]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This descriptor makes the application available for assignment to a content project.</p>
-</div>
-</li>
-<li>
 <p><strong>Start development mode</strong> - Run:</p>
 <div class="listingblock">
 <div class="content">
@@ -629,7 +601,7 @@ Press <code>Ctrl+C</code> to stop the watcher. Run <code>enonic dev</code> again
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 11:13:56 UTC
+Last updated 2026-12-09 15:25:02 UTC
 </div>
 </div>
 </body>

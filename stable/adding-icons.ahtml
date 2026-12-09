@@ -652,7 +652,7 @@ export function GET(request: Request): Response {
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Search for countries</strong> - Open your browser&#8217;s developer tools and select the Network panel. Leave <strong>Disable cache</strong> unchecked. Reopen John Doe, clear the selected country, and search for <code>nor</code>. Confirm that flags appear beside the matching country names.</p>
+<p><strong>Search for countries</strong> - Open your browser&#8217;s developer tools and select the Network panel. Reopen John Doe, clear the selected country, and search for <code>nor</code>. Confirm that flags appear beside the matching country names.</p>
 <div class="imageblock">
 <div class="content">
 <img src="images/country-selector-flags-xp8.png" alt="Country dropdown showing matching countries with flag icons" width="800">
@@ -660,10 +660,7 @@ export function GET(request: Request): Response {
 </div>
 </li>
 <li>
-<p><strong>Inspect image requests</strong> - In the Network panel, confirm that flag requests use your sandbox&#8217;s origin and include a <code>flag</code> query parameter. They should return <code>200</code> with the <code>image/svg+xml</code> content type; some may already be served from the browser cache. Check the Console for image-loading errors.</p>
-<div class="paragraph">
-<p>Check that the image response&#8217;s <code>Cache-Control</code> header contains <code>private, max-age=31536000</code>, then reopen the dropdown. The browser can reuse the flags from memory or disk cache.</p>
-</div>
+<p><strong>Inspect image requests</strong> - In the Network panel, confirm that the flag requests go to your sandbox&#8217;s origin with a <code>flag</code> query parameter, and not to Wikimedia.</p>
 </li>
 <li>
 <p><strong>Restore the selection</strong> - Select Norway, save, and reopen John Doe. Confirm that both its name and flag appear. If icons are missing, check the sandbox log for <code>Country flags unavailable</code> (flag list lookup) or <code>Country flag unavailable</code> (image fetch), and inspect any failed image requests. The country remains selectable even when an image cannot be loaded.</p>
@@ -691,7 +688,7 @@ export function GET(request: Request): Response {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 11:13:56 UTC
+Last updated 2026-12-09 15:25:02 UTC
 </div>
 </div>
 </body>
