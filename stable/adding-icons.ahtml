@@ -469,15 +469,18 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Proxy the images through your extension.</strong> This chapter uses the HTTP Client library to serve flags from your own origin, with no Content Studio configuration changes.</p>
-</li>
-<li>
 <p><strong>Configure Content Studio to allow the image host.</strong> Requires manual setup on every installation and a Content Studio reload. See the <a href="https://developer.enonic.com/docs/content-studio/stable/config#content-security-policy">CSP configuration reference</a>.</p>
 </li>
 <li>
-<p><strong>Contribute to the host page&#8217;s CSP.</strong> See the <a href="https://developer.enonic.com/docs/code/stable/web/extensions/processors">extension response processor documentation</a>.</p>
+<p><strong>Contribute to the host page&#8217;s CSP.</strong> The application extends the policy itself, which loosens Content Studio&#8217;s default CSP for an external host. See the <a href="https://developer.enonic.com/docs/code/stable/web/extensions/processors">extension response processor documentation</a>.</p>
+</li>
+<li>
+<p><strong>Proxy the images through your extension.</strong> The extension fetches each flag with the HTTP Client library and serves it from your own origin.</p>
 </li>
 </ol>
+</div>
+<div class="paragraph">
+<p>This tutorial uses the third approach. It needs no Content Studio configuration, keeps the default CSP in place, and works on every installation as soon as the application is deployed.</p>
 </div>
 </div>
 </div>
@@ -688,7 +691,7 @@ export function GET(request: Request): Response {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 10:38:20 UTC
+Last updated 2026-12-09 11:13:56 UTC
 </div>
 </div>
 </body>

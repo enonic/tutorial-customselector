@@ -446,7 +446,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#task_run_the_demo">Task: Run the demo</a></li>
 <li><a href="#task_try_the_selector">Task: Try the selector</a></li>
 <li><a href="#task_query_country_details">Task: Query country details</a></li>
-<li><a href="#task_stop_the_demo">Task: Stop the demo</a></li>
 <li><a href="#how_the_sample_content_is_created">How the sample content is created</a></li>
 </ul>
 </div>
@@ -466,7 +465,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>Install the <a href="https://developer.enonic.com/docs/enonic-cli/stable/install">Enonic CLI</a> and Git, and check the <a href="index.ahtml#prerequisites">tutorial prerequisites</a>. You&#8217;ll need internet access to download the app and fetch countries, flags, and cities.</p>
 </div>
 <div class="paragraph">
-<p>The demo uses its own sandbox and source folder. Starting it stops any other CLI-managed sandbox using the default ports. The demo keeps the tutorial&#8217;s application ID and content project identifier, so the same GraphQL queries work in either sandbox.</p>
+<p>The demo uses its own sandbox and source folder. If another sandbox is running, the CLI asks whether to stop it when the demo sandbox starts. The demo keeps the tutorial&#8217;s application ID and content project identifier, so the same GraphQL queries work in either sandbox.</p>
 </div>
 </div>
 </div>
@@ -586,29 +585,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="task_stop_the_demo"><a class="link" href="#task_stop_the_demo">Task: Stop the demo</a></h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Only one CLI-managed sandbox can run at a time. Stop the demo before returning to the walkthrough or another tutorial.</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p><strong>Stop the sandbox</strong> - Run:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox stop</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p><strong>Resume other work</strong> - To continue the walkthrough, run <code>enonic dev</code> from its application folder; this starts the walkthrough&#8217;s own sandbox. To return to the demo later, run <code>enonic project deploy</code> from the demo folder again.</p>
-</li>
-</ol>
-</div>
-</div>
-</div>
-<div class="sect1">
 <h2 id="how_the_sample_content_is_created"><a class="link" href="#how_the_sample_content_is_created">How the sample content is created</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -628,7 +604,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 10:38:20 UTC
+Last updated 2026-12-09 11:13:56 UTC
 </div>
 </div>
 </body>

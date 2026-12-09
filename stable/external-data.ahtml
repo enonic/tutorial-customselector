@@ -443,7 +443,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
 <li><a href="#how_the_selector_requests_data">How the selector requests data</a></li>
-<li><a href="#task_change_enonic_libraries">Task: Change Enonic libraries</a></li>
+<li><a href="#task_add_the_http_client_library">Task: Add the HTTP Client library</a></li>
 <li><a href="#task_fetch_countries">Task: Fetch countries</a></li>
 <li><a href="#task_verify_the_live_selector">Task: Verify the live selector</a></li>
 <li><a href="#caching">Task: Optimize fetching with caching (optional)</a></li>
@@ -501,7 +501,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="task_change_enonic_libraries"><a class="link" href="#task_change_enonic_libraries">Task: Change Enonic libraries</a></h2>
+<h2 id="task_add_the_http_client_library"><a class="link" href="#task_add_the_http_client_library">Task: Add the HTTP Client library</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>The HTTP Client library lets your application call the external API.</p>
@@ -683,7 +683,7 @@ export function GET(request: Request): Response {
 </div>
 </li>
 <li>
-<p><strong>Verify deployment</strong> - Save both files and wait for <code>enonic dev</code> to finish building and deploying the changes. Confirm that the application is started in Enonic.</p>
+<p><strong>Verify deployment</strong> - Save both files and wait for <code>enonic dev</code> to finish building and deploying the changes.</p>
 </li>
 </ol>
 </div>
@@ -836,7 +836,18 @@ export function fetchCityList(country: string): string[] {
 </div>
 </li>
 <li>
-<p><strong>Verify the optimization</strong> - Reopen John Doe, search for <code>nor</code>, and browse the options. The results and saved Norway selection should behave as before. To check reuse, temporarily add <code>log.info('Fetching CountriesNow: %s', path);</code> at the start of <code>fetchData</code>, save the file, and watch <code>server.log</code>. The first country lookup logs <code>/iso</code>; repeated searches and page requests reuse the cached list without another fetch until it expires. Remove the log line after checking.</p>
+<p><strong>Verify the selector</strong> - Reopen John Doe, search for <code>nor</code>, and browse the options. The results and saved Norway selection should behave as before.</p>
+</li>
+<li>
+<p><strong>Check cache reuse</strong> - Temporarily add this line at the start of <code>fetchData</code> and save the file:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-typescript" data-lang="typescript">log.info('Fetching CountriesNow: %s', path);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Search and browse again while watching the sandbox&#8217;s <code>server.log</code>. The first country lookup logs <code>/iso</code>; repeated searches and page requests reuse the cached list without another fetch until it expires. Remove the log line after checking.</p>
+</div>
 <div class="paragraph">
 <p>While developing, redeploying the application through <code>enonic dev</code> resets its in-memory caches. To return to uncached fetching, restore the shared module from the earlier task. For explicit invalidation methods such as <code>clear</code> and <code>remove</code>, see the <a href="https://developer.enonic.com/docs/cache-library/stable">Cache library reference</a>.</p>
 </div>
@@ -859,7 +870,7 @@ export function fetchCityList(country: string): string[] {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 10:38:20 UTC
+Last updated 2026-12-09 11:13:56 UTC
 </div>
 </div>
 </body>

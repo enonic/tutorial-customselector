@@ -566,7 +566,7 @@ form:
 </div>
 </li>
 <li>
-<p><strong>Verify deployment</strong> - Save the schema and wait for the automatic build and deployment to finish. In Enonic&#8217;s Applications tool, confirm that <strong>Custom selector tutorial</strong> is started.</p>
+<p><strong>Verify deployment</strong> - Save the schema and wait for <code>enonic dev</code> to report a successful build and deployment.</p>
 </li>
 </ol>
 </div>
@@ -660,7 +660,7 @@ form:
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 10:38:20 UTC
+Last updated 2026-12-09 11:13:56 UTC
 </div>
 </div>
 </body>

@@ -442,7 +442,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#task_install_the_cli">Task: Install the CLI</a></li>
+<li><a href="#task_check_your_tools">Task: Check your tools</a></li>
 <li><a href="#task_start_a_sandbox">Task: Start a sandbox</a></li>
 <li><a href="#task_create_and_deploy_the_application">Task: Create and deploy the application</a></li>
 <li><a href="#summary">Summary</a></li>
@@ -458,10 +458,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="task_install_the_cli"><a class="link" href="#task_install_the_cli">Task: Install the CLI</a></h2>
+<h2 id="task_check_your_tools"><a class="link" href="#task_check_your_tools">Task: Check your tools</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The Enonic CLI manages sandboxes and builds and deploys applications.</p>
+<p>The Enonic CLI manages sandboxes and builds and deploys applications. You&#8217;ll use npm to install TypeScript type packages.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -575,7 +575,7 @@ vendorUrl: https://enonic.com</code></pre>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">kind: "CMS"
-form: []</code></pre>
+form: [ ]</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -599,24 +599,14 @@ form: []</code></pre>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-<div class="paragraph">
-<p>To take a break, press <code>Ctrl+C</code> to stop the watcher, then stop the sandbox:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox stop</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Run <code>enonic dev</code> again from the application folder to resume. It starts the linked sandbox if needed. Only one CLI-managed sandbox can run at a time, so also do this before switching to another tutorial.</p>
-</div>
+Press <code>Ctrl+C</code> to stop the watcher. Run <code>enonic dev</code> again from the application folder to resume.
 </td>
 </tr>
 </table>
 </div>
 </li>
 <li>
-<p><strong>Verify deployment</strong> - Open Enonic Admin from the sandbox welcome page and use the local sandbox&#8217;s guest login. In Applications, confirm that <strong>Custom selector tutorial</strong> is installed and running, with the application ID <code>com.example.tutorial.customselector</code>.</p>
+<p><strong>Verify deployment</strong> - Open Enonic Admin from the sandbox welcome page and use the local sandbox&#8217;s guest login. In the Applications tool, confirm that <strong>Custom selector tutorial</strong> is installed and running, with the application ID <code>com.example.tutorial.customselector</code>.</p>
 <div class="paragraph">
 <p>After saving source files in later chapters, wait for the development terminal to report a successful build before checking the result in Enonic.</p>
 </div>
@@ -639,7 +629,7 @@ form: []</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 10:38:20 UTC
+Last updated 2026-12-09 11:13:56 UTC
 </div>
 </div>
 </body>

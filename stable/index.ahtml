@@ -496,6 +496,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ul>
 </div>
+<div class="paragraph">
+<p>The <a href="https://github.com/enonic/tutorial-customselector">completed application</a> is available on GitHub.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -554,9 +557,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </tbody>
 </table>
 <div class="paragraph">
-<p>The <a href="https://github.com/enonic/tutorial-customselector">completed application source</a> is available for comparison as you work through the chapters.</p>
-</div>
-<div class="paragraph">
 <p>Start by <a href="setup.ahtml">setting up Enonic and deploying your application</a>.</p>
 </div>
 </div>
@@ -564,7 +564,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-09 10:38:20 UTC
+Last updated 2026-12-09 11:13:56 UTC
 </div>
 </div>
 </body>
