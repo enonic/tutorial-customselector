@@ -1,0 +1,13 @@
+{
+  "extends": "../main/resources/tsconfig.json",
+  "include": [
+    "**/*.ts"
+  ],
+  "compilerOptions": {
+    "paths": {
+      "/lib/http-client": ["../../node_modules/@enonic-types/lib-http-client"],
+      "/lib/cache": ["../../node_modules/@enonic-types/lib-cache"],
+      "/*": ["../main/resources/*"]
+    }
+  }
+}

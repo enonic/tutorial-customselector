@@ -10,9 +10,11 @@ CountriesNow's `/countries/flag/images` endpoint returns country names and flag 
 
 There are three approaches:
 
-. *Proxy the images through your extension.* This chapter uses the HTTP Client library to serve flags from your own origin, with no Content Studio configuration changes.
 . *Configure Content Studio to allow the image host.* Requires manual setup on every installation and a Content Studio reload. See the {content-studio-docs}/stable/config#content-security-policy[CSP configuration reference].
-. *Contribute to the host page's CSP.* See the {code-docs}/stable/web/extensions/processors[extension response processor documentation].
+. *Contribute to the host page's CSP.* The application extends the policy itself, which loosens Content Studio's default CSP for an external host. See the {code-docs}/stable/web/extensions/processors[extension response processor documentation].
+. *Proxy the images through your extension.* The extension fetches each flag with the HTTP Client library and serves it from your own origin.
+
+This tutorial uses the third approach. It needs no Content Studio configuration, keeps the default CSP in place, and works on every installation as soon as the application is deployed.
 
 == Task: Serve flags through the extension
 

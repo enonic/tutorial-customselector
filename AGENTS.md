@@ -11,6 +11,9 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Implement the selector as a `contentstudio.customselector` admin extension. Share
   CountriesNow API access with the Guillotine extension through `/lib/countries`.
 - Use TypeScript for application code and YAML for XP 8 descriptors.
+- Keep the build identical to the current `starter-ts` (Gradle, tsdown, tsconfig
+  files, lint, and Jest), adding only what the tutorial tells readers to add.
+  Write tests the starter's way, as Jest tests under `src/jest/server`.
 - Write for frontend developers working in TypeScript and JavaScript. Prefer the
   simplest supported Enonic libraries, conventions, and extension mechanisms that
   achieve the learning objective. Keep dependencies and infrastructure minimal.
@@ -28,6 +31,11 @@ who know basic Enonic application and content-modeling concepts. Use the shared
 - Teach fetching, search, pagination, and verification before an optional caching
   optimization in the external-data chapter. Both paths must support the GraphQL
   chapter. The completed application includes the caching optimization.
+- Keep intermediate chapter listings as TypeScript files under `src/steps/<chapter>/`,
+  mirroring their resource paths, and include them from the chapters. They are
+  type-checked and tested with the application but not packaged in it.
+- Do not add instructions for stopping or switching sandboxes; the CLI asks
+  whether to stop a running sandbox when another one starts.
 - Put each independently runnable shell command in its own code block, including
   version checks, directory changes, builds, and deployments. Readers copy and run
   individual code blocks from the developer portal.
@@ -64,5 +72,5 @@ who know basic Enonic application and content-modeling concepts. Use the shared
   the changes remains a separate repository action.
 
 Run `enonic project build -f` for compilation, type checking, and behavior tests.
-Tests mock XP libraries; runtime verification additionally requires an XP sandbox,
+Jest tests mock XP libraries; runtime verification additionally requires an XP sandbox,
 Content Studio, Guillotine, and access to CountriesNow.

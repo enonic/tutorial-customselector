@@ -8,7 +8,7 @@ Run the finished custom selector application without following the chapters. The
 
 Install the {cli-docs}/stable/install[Enonic CLI] and Git, and check the <<index#prerequisites,tutorial prerequisites>>. You'll need internet access to download the app and fetch countries, flags, and cities.
 
-The demo uses its own sandbox and source folder. Starting it stops any other CLI-managed sandbox using the default ports. The demo keeps the tutorial's application ID and content project identifier, so the same GraphQL queries work in either sandbox.
+The demo uses its own sandbox and source folder. If another sandbox is running, the CLI asks whether to stop it when the demo sandbox starts. The demo keeps the tutorial's application ID and content project identifier, so the same GraphQL queries work in either sandbox.
 
 == Task: Run the demo
 
@@ -83,19 +83,6 @@ The demo includes a GraphQL extension that returns cities for the selected count
 . *Verify the result* - Confirm that John Doe's `country` is `"Norway"` and `countryDetails` contains Norway and a `cities` array. The city list comes from CountriesNow and can change.
 
 The <<graphql-extension#,GraphQL extension chapter>> explains how the computed field works.
-
-== Task: Stop the demo
-
-Only one CLI-managed sandbox can run at a time. Stop the demo before returning to the walkthrough or another tutorial.
-
-. *Stop the sandbox* - Run:
-+
-[source,shell]
-----
-enonic sandbox stop
-----
-
-. *Resume other work* - To continue the walkthrough, run `enonic dev` from its application folder; this starts the walkthrough's own sandbox. To return to the demo later, run `enonic project deploy` from the demo folder again.
 
 == How the sample content is created
 

@@ -16,7 +16,8 @@ To try the finished application first, follow the [Demo](docs/demo.adoc).
 
 The walkthrough starts from the current TypeScript starter; this repository holds
 the completed application, including the optional caching optimization and startup
-fixtures that create the sample project and content automatically.
+fixtures that create the sample project and content automatically. Intermediate
+chapter listings live in `src/steps` and are checked by the same build.
 
 ## Build
 

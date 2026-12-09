@@ -17,6 +17,8 @@ image::country-selector-flags-xp8.png["Country custom selector with nor entered 
 * Country flag icons served through the extension, using Content Studio's default CSP.
 * A computed `countryDetails` field in Guillotine, Enonic's GraphQL API, that returns the selected country and a list of cities fetched on demand.
 
+The {source-repo}[completed application] is available on GitHub.
+
 [#prerequisites]
 == Prerequisites
 
@@ -39,7 +41,5 @@ The application and browser walkthrough were verified with releases in the follo
 |HTTP Client library |{http-client-version}
 |Cache library (optional) |{cache-version}
 |===
-
-The {source-repo}[completed application source] is available for comparison as you work through the chapters.
 
 Start by <<setup#,setting up Enonic and deploying your application>>.

@@ -25,18 +25,7 @@ include::../src/main/resources/admin/extensions/countries/countries.yaml[]
 +
 [source,typescript]
 ----
-import type {Response} from '@enonic-types/core';
-
-export function GET(): Response {
-    const countries = ['France', 'Iceland', 'Norway', 'Portugal', 'United States'];
-    const hits = countries.map(country => ({id: country, displayName: country}));
-
-    return {
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({hits, count: hits.length, total: hits.length}),
-    };
-}
+include::../src/steps/custom-selector/admin/extensions/countries/countries.ts[]
 ----
 +
 The `hits` array contains the available options. Each `id` is the value saved in the content, and `displayName` is the editor-facing label. `count` is the number of returned items; `total` is the number of matching items before pagination.
@@ -58,7 +47,7 @@ include::../src/main/resources/cms/content-types/person/person.yaml[]
 +
 The `extension: countries` setting refers to the admin extension in this application. The field requires exactly one country. The display name expression combines the person's first and last names.
 
-. *Verify deployment* - Save the schema and wait for the automatic build and deployment to finish. In Enonic's Applications tool, confirm that *{app-title}* is started.
+. *Verify deployment* - Save the schema and wait for `enonic dev` to report a successful build and deployment.
 
 == Task: Create a content project
 
