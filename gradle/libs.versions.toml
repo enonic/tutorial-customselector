@@ -6,7 +6,7 @@ cache = "3.0.1"
 http-client = "4.0.1"
 mustache = "3.0.0"
 router = "4.0.1"
-static = "3.0.0"
+static = "3.1.0"
 thymeleaf = "3.0.1"
 
 [libraries]
