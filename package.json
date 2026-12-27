@@ -32,7 +32,7 @@
     "@enonic-types/lib-websocket": "^8.0.2",
     "@swc/core": "^1.15.43",
     "@swc/jest": "^0.2.39",
-    "@types/node": "^26.0.0",
+    "@types/node": "^26.6.12",
     "concurrently": "^10.0.6",
     "glob": "^14.0.6",
     "jest": "^30.5.0",
